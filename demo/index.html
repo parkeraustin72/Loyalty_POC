@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4e4" />
+    <title>Operations today | Fidelity Loyalty 2.0 demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Icons: drawn once here, reused with <use>. All are decorative; labels are always in text. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 12l3 3 5-6" /></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="12" cy="18" r="2" /><path d="M7 6h10M5 8c0 5 7 3 7 8M19 8c0 5-7 3-7 8" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.8 3.5 2.8 3.5 5.7" /></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.5 4.5 3.5 5M17 6h3c0 3-1.5 4.5-3.5 5M12 14v4M8 20h8" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V10M11 20V4M17 20v-7M2 20h20" /></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" /></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6" /></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></symbol>
+      <symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 4v4c0 4 7 3 7 8v4M19 4v4c0 4-7 3-7 8" /></symbol>
+    </svg>
+
+    <div class="app">
+      <aside class="side on-dark">
+        <p class="brand" translate="no">
+          <span class="brand__name">Fidelity</span>
+          <span class="brand__product">Loyalty 2.0</span>
+        </p>
+
+        <nav class="nav" aria-label="Sections">
+          <ul class="nav__list" data-role="admin">
+            <li><a href="#/admin/overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg>Operations today</a></li>
+            <li><a href="#/admin/exceptions"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>Offer exceptions</a></li>
+            <li><a href="#/admin/fraud"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>Fraud and abuse</a></li>
+            <li><a href="#/admin/approvals"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Approvals</a></li>
+            <li><a href="#/admin/setup"><svg class="icon" aria-hidden="true"><use href="#i-sliders" /></svg>Program setup</a></li>
+          </ul>
+          <ul class="nav__list" data-role="marketing" hidden>
+            <li><a href="#/marketing/offers"><svg class="icon" aria-hidden="true"><use href="#i-tag" /></svg>Offers and promotions</a></li>
+            <li><a href="#/marketing/journeys"><svg class="icon" aria-hidden="true"><use href="#i-flow" /></svg>Campaigns and journeys</a></li>
+            <li><a href="#/marketing/audiences"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>Audiences</a></li>
+            <li><a href="#/marketing/challenges"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg>Challenges and badges</a></li>
+          </ul>
+          <ul class="nav__list" data-role="executive" hidden>
+            <li><a href="#/executive/summary"><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>Loyalty at a glance</a></li>
+            <li><a href="#/executive/customers"><svg class="icon" aria-hidden="true"><use href="#i-pulse" /></svg>Customer insights</a></li>
+            <li><a href="#/executive/offers"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg>Offer performance</a></li>
+          </ul>
+          <ul class="nav__list" data-role="customer" hidden>
+            <li><a href="#/customer/web"><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg>Rewards on the web</a></li>
+            <li><a href="#/customer/mobile"><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>Rewards in the app</a></li>
+          </ul>
+        </nav>
+
+        <div class="side__foot">
+          <p data-role="admin">Viewing as <strong>Sam Rivera</strong><span>Loyalty operations analyst</span></p>
+          <p data-role="marketing" hidden>Viewing as <strong>Dana Whitaker</strong><span>Loyalty marketing manager</span></p>
+          <p data-role="executive" hidden>Viewing as <strong>Alex Morgan</strong><span>Head of customer loyalty</span></p>
+          <p data-role="customer" hidden>Previewing as <strong>Jordan Ellis</strong><span>Premier member</span></p>
+        </div>
+      </aside>
+
+      <div class="shell">
+        <header class="top">
+          <nav class="roles" aria-label="Demo view">
+            <span class="roles__label" id="roles-label">Demo view</span>
+            <ul class="roles__list" aria-labelledby="roles-label">
+              <li><a href="#/admin/overview" aria-current="true">Admin &amp; Ops</a></li>
+              <li><a href="#/marketing/offers">Business / Marketing</a></li>
+              <li><a href="#/executive/summary">Executive</a></li>
+              <li><a href="#/customer/web">Customer</a></li>
+            </ul>
+          </nav>
+          <p class="sample">Sample data for demonstration. No real customers or results.</p>
+        </header>
+
+        <main id="main" class="main" tabindex="-1">
+          <noscript><p class="callout">Turn on JavaScript to switch between the four demo views.</p></noscript>
+
+          <!-- ============================== ADMIN & OPS ============================== -->
+
+          <section data-view="admin/overview">
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Operations today</h1>
+                <p class="lead">Where rewards are flowing, and where a person needs to step in.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--kpi">
+              <div class="card">
+                <p class="kpi__label">Open exceptions</p>
+                <p class="kpi__value">42</p>
+                <p class="kpi__meta">6 have waited more than 5 days</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Awaiting approval</p>
+                <p class="kpi__value">9</p>
+                <p class="kpi__meta">8 you can review, 1 is your own request</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Fraud alerts to review</p>
+                <p class="kpi__value">17</p>
+                <p class="kpi__meta">312,000 points on hold</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Rewards issued today</p>
+                <p class="kpi__value">1,284</p>
+                <p class="kpi__meta">99.2% issued on the first attempt</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <h2>Reward pipeline</h2>
+                <p class="note">The four stages every reward passes through, counted since midnight</p>
+              </div>
+              <ol class="pipeline">
+                <li>
+                  <p class="pipeline__name">Registration</p>
+                  <p class="pipeline__value">2,140</p>
+                  <p class="pipeline__state">members registered for an offer</p>
+                  <p class="pipeline__state"><span class="chip chip--good">Healthy</span></p>
+                </li>
+                <li>
+                  <p class="pipeline__name">Eligibility</p>
+                  <p class="pipeline__value">1,986</p>
+                  <p class="pipeline__state">passed the eligibility rules</p>
+                  <p class="pipeline__state"><span class="chip chip--good">Healthy</span></p>
+                </li>
+                <li>
+                  <p class="pipeline__name">Tracking</p>
+                  <p class="pipeline__value">1,402</p>
+                  <p class="pipeline__state">qualifying activities matched</p>
+                  <p class="pipeline__state"><span class="chip chip--urgent">14 unmatched</span></p>
+                </li>
+                <li>
+                  <p class="pipeline__name">Fulfillment</p>
+                  <p class="pipeline__value">1,284</p>
+                  <p class="pipeline__state">rewards issued</p>
+                  <p class="pipeline__state"><span class="chip chip--good">Healthy</span></p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="grid grid--3">
+              <div class="card">
+                <div class="card__head"><h2>Needs attention</h2></div>
+                <ul class="list">
+                  <li><a href="#/admin/exceptions">6 exceptions have waited more than 5 days</a></li>
+                  <li><a href="#/admin/exceptions">14 qualifying deposits could not be matched to an offer</a></li>
+                  <li><a href="#/admin/fraud">Referral ring flagged: 6 accounts on one device</a></li>
+                  <li><a href="#/admin/approvals">8 requests are waiting for your review</a></li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>Open exceptions by age</h2></div>
+                <ul class="bars">
+                  <li class="bars__row"><span>Under 1 day</span><span class="num">14</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li class="bars__row"><span>1 to 2 days</span><span class="num">12</span><div class="bar"><span style="--v: 86"></span></div></li>
+                  <li class="bars__row"><span>3 to 5 days</span><span class="num">10</span><div class="bar"><span style="--v: 71"></span></div></li>
+                  <li class="bars__row"><span>Over 5 days</span><span class="num">6</span><div class="bar bar--sunrise"><span style="--v: 43"></span></div></li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>Open exceptions by cause</h2></div>
+                <ul class="bars">
+                  <li class="bars__row"><span>Transfer posted late</span><span class="num">15</span><div class="bar bar--evergreen"><span style="--v: 100"></span></div></li>
+                  <li class="bars__row"><span>Registered after the qualifying activity</span><span class="num">11</span><div class="bar bar--evergreen"><span style="--v: 73"></span></div></li>
+                  <li class="bars__row"><span>Account type not recognized</span><span class="num">9</span><div class="bar bar--evergreen"><span style="--v: 60"></span></div></li>
+                  <li class="bars__row"><span>Duplicate enrollment</span><span class="num">7</span><div class="bar bar--evergreen"><span style="--v: 47"></span></div></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="admin/exceptions" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Offer exceptions</h1>
+                <p class="lead">Rewards a member expected and did not receive. Find out why, fix it, and send the adjustment for approval.</p>
+              </div>
+              <dl class="facts">
+                <dt>New</dt><dd class="num">14</dd>
+                <dt>Investigating</dt><dd class="num">21</dd>
+                <dt>Awaiting approval</dt><dd class="num">7</dd>
+              </dl>
+            </div>
+
+            <div class="grid grid--main">
+              <div class="card">
+                <div class="card__head"><h2>Open cases</h2><p class="note">Oldest first</p></div>
+                <div class="scroll" role="region" aria-label="Open exception cases" tabindex="0">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">Case</th><th scope="col">Member and offer</th><th scope="col">What went wrong</th><th scope="col">Open for</th><th scope="col">Status and owner</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="is-selected">
+                        <th scope="row" class="id">EX-20418<span class="cell-sub">Selected</span></th>
+                        <td>Priya Raman<span class="cell-sub">Consolidation bonus</span></td>
+                        <td>Transfer posted 2 days after the offer window closed</td>
+                        <td><span class="chip chip--urgent">6 days</span></td>
+                        <td><span class="chip chip--plain">Investigating</span><span class="cell-sub">S. Rivera</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">EX-20431</th>
+                        <td>Marcus Bell<span class="cell-sub">Automatic investing starter</span></td>
+                        <td>Registered after the first automatic deposit</td>
+                        <td>5 days</td>
+                        <td><span class="chip chip--plain">Investigating</span><span class="cell-sub">S. Rivera</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">EX-20455</th>
+                        <td>Elena Sokolova<span class="cell-sub">Refer a friend</span></td>
+                        <td>Friend opened an account, referral link was not captured</td>
+                        <td>3 days</td>
+                        <td><span class="chip chip--wait">Awaiting approval</span><span class="cell-sub">K. Osei</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">EX-20467</th>
+                        <td>Tomás Rivera<span class="cell-sub">Advisor check-in challenge</span></td>
+                        <td>Second meeting was logged under a joint account</td>
+                        <td>2 days</td>
+                        <td><span class="chip chip--wait">New</span><span class="cell-sub">Unassigned</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">EX-20470</th>
+                        <td>Hannah Whitfield<span class="cell-sub">Consolidation bonus</span></td>
+                        <td>Account type not recognized (inherited IRA)</td>
+                        <td>1 day</td>
+                        <td><span class="chip chip--wait">New</span><span class="cell-sub">Unassigned</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">EX-20473</th>
+                        <td>Devon Clarke<span class="cell-sub">Planning session reward</span></td>
+                        <td>Duplicate enrollment blocked the reward</td>
+                        <td>1 day</td>
+                        <td><span class="chip chip--plain">Investigating</span><span class="cell-sub">M. Chen</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">EX-20479</th>
+                        <td>Aisha Karim<span class="cell-sub">Automatic investing starter</span></td>
+                        <td>Deposit was reversed and sent again the same day</td>
+                        <td>4 hours</td>
+                        <td><span class="chip chip--wait">New</span><span class="cell-sub">Unassigned</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note table__foot">Showing 7 of 42 open cases</p>
+              </div>
+
+              <div class="card stack">
+                <div>
+                  <h2>Case EX-20418</h2>
+                  <p class="note">Priya Raman, Premier member. Consolidation bonus, 15,000 points.</p>
+                </div>
+
+                <div>
+                  <h3>What happened</h3>
+                  <ol class="timeline" style="margin-top: 12px">
+                    <li><time datetime="2026-11-03">November 3</time>Registered for the Consolidation bonus</li>
+                    <li><time datetime="2026-11-04">November 4</time>Eligibility confirmed</li>
+                    <li><time datetime="2026-11-26">November 26</time>Asked the other firm to transfer $84,000</li>
+                    <li><time datetime="2026-11-30">November 30</time>Offer window closed</li>
+                    <li class="is-problem"><time datetime="2026-12-02">December 2</time>Transfer arrived. Not matched, because it posted after the window.</li>
+                  </ol>
+                </div>
+
+                <p class="callout">The member acted inside the window. The delay was at the sending firm, so the reward is owed.</p>
+
+                <form class="form" data-demo="Adjustment sent for approval.">
+                  <h3>Fix</h3>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="ex-points">Points to issue</label>
+                      <input id="ex-points" name="points" type="text" inputmode="numeric" pattern="[0-9,]+" value="15,000" autocomplete="off" required aria-describedby="ex-points-error" />
+                      <p class="field__error" id="ex-points-error" hidden>Enter the points as a number, for example 15,000.</p>
+                    </div>
+                    <div class="field">
+                      <label for="ex-reason">Reason</label>
+                      <select id="ex-reason" name="reason" required aria-describedby="ex-reason-error">
+                        <option>Transfer posted late</option>
+                        <option>Registered after the qualifying activity</option>
+                        <option>Account type not recognized</option>
+                        <option>Duplicate enrollment</option>
+                      </select>
+                      <p class="field__error" id="ex-reason-error" hidden>Choose a reason.</p>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="ex-note">Note for the approver</label>
+                    <textarea id="ex-note" name="note" required aria-describedby="ex-note-error">Transfer requested Nov 26, inside the window. Sending firm took 6 days.</textarea>
+                    <p class="field__error" id="ex-note-error" hidden>Say what you found, so the approver can decide.</p>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn btn--primary" type="submit">Send for approval</button>
+                    <button class="btn btn--secondary" type="button" data-demo="Case closed without an adjustment.">Close without adjusting</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="admin/fraud" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Fraud and abuse</h1>
+                <p class="lead">Patterns that suggest someone is gaming an offer. Rewards stay on hold until a reviewer decides.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--kpi">
+              <div class="card">
+                <p class="kpi__label">Referral rings</p>
+                <p class="kpi__value">5</p>
+                <p class="kpi__meta">Linked accounts referring each other</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Offer gaming</p>
+                <p class="kpi__value">6</p>
+                <p class="kpi__meta">Qualifying, then undoing the activity</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Multiple accounts</p>
+                <p class="kpi__value">4</p>
+                <p class="kpi__meta">One person enrolled more than once</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Getting around eligibility</p>
+                <p class="kpi__value">2</p>
+                <p class="kpi__meta">Claiming an offer meant for someone else</p>
+              </div>
+            </div>
+
+            <div class="grid grid--main">
+              <div class="card">
+                <div class="card__head"><h2>Alerts to review</h2><p class="note">Largest hold first</p></div>
+                <div class="scroll" role="region" aria-label="Fraud alerts" tabindex="0">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">Alert</th><th scope="col">Pattern</th><th scope="col">What was seen</th><th scope="col" class="num">Points on hold</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="is-selected">
+                        <th scope="row" class="id">FR-3107<span class="cell-sub">Selected</span></th>
+                        <td>Referral ring<span class="cell-sub">6 accounts</span></td>
+                        <td>Six referred accounts opened from one device in 48 hours</td>
+                        <td class="num">60,000</td>
+                        <td><span class="chip chip--urgent">On hold</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">FR-3126</th>
+                        <td>Referral ring<span class="cell-sub">4 accounts</span></td>
+                        <td>Referrer and friends share one mailing address</td>
+                        <td class="num">40,000</td>
+                        <td><span class="chip chip--wait">New</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">FR-3124</th>
+                        <td>Offer gaming<span class="cell-sub">2 accounts</span></td>
+                        <td>Money moved between the member’s own accounts to qualify twice</td>
+                        <td class="num">30,000</td>
+                        <td><span class="chip chip--urgent">On hold</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">FR-3112</th>
+                        <td>Offer gaming<span class="cell-sub">1 account</span></td>
+                        <td>Deposit withdrawn 1 day after the bonus qualified</td>
+                        <td class="num">15,000</td>
+                        <td><span class="chip chip--urgent">On hold</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">FR-3121</th>
+                        <td>Getting around eligibility<span class="cell-sub">1 account</span></td>
+                        <td>Existing customer enrolled in an offer for new customers</td>
+                        <td class="num">15,000</td>
+                        <td><span class="chip chip--plain">Reviewing</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">FR-3115</th>
+                        <td>Multiple accounts<span class="cell-sub">3 accounts</span></td>
+                        <td>Same person enrolled under three email addresses</td>
+                        <td class="num">7,500</td>
+                        <td><span class="chip chip--plain">Reviewing</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note table__foot">Showing 6 of 17 alerts</p>
+              </div>
+
+              <div class="stack">
+                <div class="card stack">
+                  <div>
+                    <h2>Alert FR-3107</h2>
+                    <p class="note">Referral ring. 60,000 points on hold across 6 accounts.</p>
+                  </div>
+                  <p class="callout callout--urgent">Rule that fired: more than 3 referred accounts from one device within 7 days.</p>
+                  <dl class="facts">
+                    <dt>Device</dt><dd>All 6 accounts opened from the same device</dd>
+                    <dt>Timing</dt><dd>Opened within 48 hours of each other</dd>
+                    <dt>Funding</dt><dd>Each funded with the minimum, nothing since</dd>
+                    <dt>Referrer</dt><dd>Earned 60,000 points this month. Typical is 10,000.</dd>
+                  </dl>
+                  <div class="btn-row">
+                    <button class="btn btn--primary" type="button" data-demo="Alert escalated. Rewards stay on hold.">Escalate and keep on hold</button>
+                    <button class="btn btn--secondary" type="button" data-demo="Rewards released.">Release rewards</button>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card__head"><h2>Points on hold by pattern</h2><p class="note">312,000 in total</p></div>
+                  <ul class="bars">
+                    <li class="bars__row"><span>Referral rings</span><span class="num">140,000</span><div class="bar bar--sunrise"><span style="--v: 100"></span></div></li>
+                    <li class="bars__row"><span>Offer gaming</span><span class="num">97,500</span><div class="bar bar--sunrise"><span style="--v: 70"></span></div></li>
+                    <li class="bars__row"><span>Multiple accounts</span><span class="num">37,500</span><div class="bar bar--sunrise"><span style="--v: 27"></span></div></li>
+                    <li class="bars__row"><span>Getting around eligibility</span><span class="num">37,000</span><div class="bar bar--sunrise"><span style="--v: 26"></span></div></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="admin/approvals" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Approvals</h1>
+                <p class="lead">Every manual adjustment, new offer and rule change needs a second person. You can’t approve your own request.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--main">
+              <div class="card">
+                <div class="card__head"><h2>Waiting for a decision</h2><p class="note">Newest first</p></div>
+                <div class="scroll" role="region" aria-label="Requests waiting for a decision" tabindex="0">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">Request</th><th scope="col">What changes</th><th scope="col">Requested by</th><th scope="col">Decision</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" class="id">AP-881<span class="cell-sub">Manual adjustment</span></th>
+                        <td>15,000 points to Elena Sokolova<span class="cell-sub">Case EX-20455, referral link not captured</span></td>
+                        <td>K. Osei<span class="cell-sub">2 hours ago</span></td>
+                        <td><div class="btn-row"><button class="btn btn--primary btn--small" type="button" data-demo="AP-881 approved.">Approve</button><button class="btn btn--secondary btn--small" type="button" data-demo="AP-881 sent back to K. Osei.">Send back</button></div></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">AP-879<span class="cell-sub">New offer</span></th>
+                        <td>Year-end rollover bonus, 25,000 points<span class="cell-sub">18,400 members eligible, December 15 to February 28</span></td>
+                        <td>D. Whitaker<span class="cell-sub">Yesterday</span></td>
+                        <td><div class="btn-row"><button class="btn btn--primary btn--small" type="button" data-demo="AP-879 approved.">Approve</button><button class="btn btn--secondary btn--small" type="button" data-demo="AP-879 sent back to D. Whitaker.">Send back</button></div></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">AP-877<span class="cell-sub">Rule change</span></th>
+                        <td>Signature tier threshold from 60,000 to 65,000 points<span class="cell-sub">Would move about 4,100 members down a tier at renewal</span></td>
+                        <td>M. Chen<span class="cell-sub">Yesterday</span></td>
+                        <td><div class="btn-row"><button class="btn btn--primary btn--small" type="button" data-demo="AP-877 approved.">Approve</button><button class="btn btn--secondary btn--small" type="button" data-demo="AP-877 sent back to M. Chen.">Send back</button></div></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">AP-874<span class="cell-sub">Bulk adjustment</span></th>
+                        <td>2,500 points each to 212 members<span class="cell-sub">Tracking outage on November 28</span></td>
+                        <td>S. Rivera (you)<span class="cell-sub">2 days ago</span></td>
+                        <td><button class="btn btn--small" type="button" disabled>Approve</button><span class="cell-sub">You made this request, so someone else must decide.</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="id">AP-870<span class="cell-sub">Manual adjustment</span></th>
+                        <td>5,000 points to Devon Clarke<span class="cell-sub">Case EX-20391, duplicate enrollment</span></td>
+                        <td>K. Osei<span class="cell-sub">3 days ago</span></td>
+                        <td><div class="btn-row"><button class="btn btn--primary btn--small" type="button" data-demo="AP-870 approved.">Approve</button><button class="btn btn--secondary btn--small" type="button" data-demo="AP-870 sent back to K. Osei.">Send back</button></div></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note table__foot">Showing 5 of 9 requests</p>
+              </div>
+
+              <div class="stack">
+                <div class="card">
+                  <div class="card__head"><h2>How a change gets made</h2></div>
+                  <ol class="timeline">
+                    <li><strong>Someone asks.</strong> They say what should change and why.</li>
+                    <li><strong>Someone else checks.</strong> They see the evidence, then approve or send it back.</li>
+                    <li><strong>The change is applied and logged.</strong> Both names stay on the record.</li>
+                  </ol>
+                </div>
+                <div class="card">
+                  <div class="card__head"><h2>Recent decisions</h2></div>
+                  <ul class="list">
+                    <li><span>AP-868 approved by S. Rivera<span class="cell-sub">10,000 points to a member, requested by K. Osei</span></span><span class="note">Friday</span></li>
+                    <li><span>AP-865 sent back by M. Chen<span class="cell-sub">Offer end date was before its start date</span></span><span class="note">Friday</span></li>
+                    <li><span>AP-861 approved by K. Osei<span class="cell-sub">Learning event limit raised to 12 a year</span></span><span class="note">Thursday</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="admin/setup" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Program setup</h1>
+                <p class="lead">The tiers, the activities that earn points, and which accounts take part. Changes here go to Approvals first.</p>
+              </div>
+              <button class="btn btn--secondary" type="button" data-demo="Change request started.">Request a change</button>
+            </div>
+
+            <div class="card">
+              <div class="card__head"><h2>Tiers</h2><p class="note">Based on points earned in the last 12 months</p></div>
+              <ol class="ladder">
+                <li>
+                  <div class="ladder__step tier--core"><b>Core</b><span class="num">612,000 members</span></div>
+                  <dl class="facts"><dt>To reach</dt><dd>Enroll</dd><dt>To keep</dt><dd>No minimum</dd><dt>If not kept</dt><dd>Stays Core</dd></dl>
+                </li>
+                <li>
+                  <div class="ladder__step tier--plus"><b>Plus</b><span class="num">371,000 members</span></div>
+                  <dl class="facts"><dt>To reach</dt><dd class="num">10,000 points</dd><dt>To keep</dt><dd class="num">7,500 points a year</dd><dt>If not kept</dt><dd>Moves to Core</dd></dl>
+                </li>
+                <li>
+                  <div class="ladder__step tier--premier"><b>Premier</b><span class="num">198,000 members</span></div>
+                  <dl class="facts"><dt>To reach</dt><dd class="num">30,000 points</dd><dt>To keep</dt><dd class="num">22,500 points a year</dd><dt>If not kept</dt><dd>Moves to Plus</dd></dl>
+                </li>
+                <li>
+                  <div class="ladder__step tier--signature"><b>Signature</b><span class="num">59,000 members</span></div>
+                  <dl class="facts"><dt>To reach</dt><dd class="num">60,000 points</dd><dt>To keep</dt><dd class="num">45,000 points a year</dd><dt>If not kept</dt><dd>Moves to Premier</dd></dl>
+                </li>
+              </ol>
+            </div>
+
+            <div class="grid grid--2">
+              <div class="card">
+                <div class="card__head"><h2>What earns points</h2></div>
+                <div class="scroll" role="region" aria-label="Earning rules" tabindex="0">
+                  <table class="table">
+                    <thead><tr><th scope="col">Activity</th><th scope="col" class="num">Points</th><th scope="col">Limit</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Consolidate an outside account</th><td class="num">15,000</td><td>Once per account</td><td><span class="chip chip--good">Active</span></td></tr>
+                      <tr><th scope="row">Refer a friend who opens an account</th><td class="num">10,000</td><td>5 a year</td><td><span class="chip chip--good">Active</span></td></tr>
+                      <tr><th scope="row">Complete a planning session</th><td class="num">2,500</td><td>Once a year</td><td><span class="chip chip--good">Active</span></td></tr>
+                      <tr><th scope="row">Set up automatic investing</th><td class="num">2,500</td><td>Once</td><td><span class="chip chip--good">Active</span></td></tr>
+                      <tr><th scope="row">Meet with an advisor</th><td class="num">1,000</td><td>6 a year</td><td><span class="chip chip--good">Active</span></td></tr>
+                      <tr><th scope="row">Attend a learning event</th><td class="num">500</td><td>12 a year</td><td><span class="chip chip--plain">Draft</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>Which accounts take part</h2><p class="note">Sample rules for the demo, not Fidelity policy</p></div>
+                <ul class="list">
+                  <li><span>Personal brokerage and cash management accounts</span><span class="chip chip--good">Included</span></li>
+                  <li><span>Individual retirement accounts</span><span class="chip chip--good">Included</span></li>
+                  <li><span>Workplace retirement plan accounts<span class="cell-sub">Held until compliance review is complete</span></span><span class="chip chip--wait">Excluded</span></li>
+                  <li><span>Employees and their households<span class="cell-sub">Can earn points, cannot earn referral rewards</span></span><span class="chip chip--plain">Limited</span></li>
+                  <li><span>Accounts under fraud review<span class="cell-sub">Rewards are held, not lost</span></span><span class="chip chip--urgent">On hold</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================== BUSINESS / MARKETING ============================== -->
+
+          <section data-view="marketing/offers" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Offers and promotions</h1>
+                <p class="lead">What members can earn right now, how each offer is doing, and what is coming next.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--kpi">
+              <div class="card">
+                <p class="kpi__label">Offers running</p>
+                <p class="kpi__value">12</p>
+                <p class="kpi__meta">2 more waiting to launch</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Members who activated an offer</p>
+                <p class="kpi__value">418,000</p>
+                <p class="kpi__meta">34% of all members, this year</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Activated offers completed</p>
+                <p class="kpi__value">44%</p>
+                <p class="kpi__meta">Up from 39% last year</p>
+              </div>
+            </div>
+
+            <div class="grid grid--main">
+              <div class="card">
+                <div class="card__head"><h2>Offers</h2><p class="note">Largest first</p></div>
+                <div class="scroll" role="region" aria-label="Offers" tabindex="0">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">Offer</th><th scope="col">Who can get it, and when</th><th scope="col" class="num">Activated</th><th scope="col">Completed</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Automatic investing starter<span class="cell-sub">2,500 points</span></th>
+                        <td>Core members<span class="cell-sub">Oct 15 to Dec 31</span></td>
+                        <td class="num">61,500</td>
+                        <td class="num">58%</td>
+                        <td><span class="chip chip--good">Running</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Consolidation bonus<span class="cell-sub">15,000 points</span></th>
+                        <td>Plus and above<span class="cell-sub">Nov 1 to Jan 31</span></td>
+                        <td class="num">38,200</td>
+                        <td class="num">41%</td>
+                        <td><span class="chip chip--good">Running</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Advisor check-in challenge<span class="cell-sub">5,000 points and a badge</span></th>
+                        <td>Premier and Signature<span class="cell-sub">All year</span></td>
+                        <td class="num">24,900</td>
+                        <td class="num">36%</td>
+                        <td><span class="chip chip--good">Running</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Refer a friend<span class="cell-sub">10,000 points per friend</span></th>
+                        <td>All members<span class="cell-sub">Ongoing</span></td>
+                        <td class="num">19,300</td>
+                        <td class="num">22%</td>
+                        <td><span class="chip chip--good">Running</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Year-end rollover bonus<span class="cell-sub">25,000 points</span></th>
+                        <td>Rollover prospects<span class="cell-sub">Dec 15 to Feb 28</span></td>
+                        <td class="num" colspan="2">Not started</td>
+                        <td><span class="chip chip--wait">Awaiting approval</span></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Spring planning session<span class="cell-sub">2,500 points</span></th>
+                        <td>All members<span class="cell-sub">Mar 1 to Apr 30</span></td>
+                        <td class="num" colspan="2">Not started</td>
+                        <td><span class="chip chip--plain">Draft</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note table__foot">Showing 6 of 14 offers</p>
+              </div>
+
+              <form class="card form" data-demo="Offer sent for approval.">
+                <div>
+                  <h2>Create an offer</h2>
+                  <p class="note">New offers go to Approvals before they launch.</p>
+                </div>
+                <div class="field">
+                  <label for="of-name">Offer name</label>
+                  <input id="of-name" name="offer-name" type="text" autocomplete="off" placeholder="Spring planning session…" required aria-describedby="of-name-error" />
+                  <p class="field__error" id="of-name-error" hidden>Give the offer a name members will recognize.</p>
+                </div>
+                <div class="field">
+                  <label for="of-activity">Members earn it by</label>
+                  <select id="of-activity" name="activity">
+                    <option>Completing a planning session</option>
+                    <option>Setting up automatic investing</option>
+                    <option>Meeting with an advisor</option>
+                    <option>Consolidating an outside account</option>
+                    <option>Referring a friend</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="of-audience">Who can get it</label>
+                  <select id="of-audience" name="audience">
+                    <option>All members</option>
+                    <option>New members</option>
+                    <option>Within 10% of the next tier</option>
+                    <option>Rollover prospects</option>
+                    <option>Premier and Signature</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="of-points">Points</label>
+                  <input id="of-points" name="points" type="text" inputmode="numeric" pattern="[0-9,]+" autocomplete="off" placeholder="2,500…" required aria-describedby="of-points-error" />
+                  <p class="field__error" id="of-points-error" hidden>Enter the points as a number, for example 2,500.</p>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="of-start">Starts</label>
+                    <input id="of-start" name="start" type="date" required aria-describedby="of-start-error" />
+                    <p class="field__error" id="of-start-error" hidden>Choose a start date.</p>
+                  </div>
+                  <div class="field">
+                    <label for="of-end">Ends</label>
+                    <input id="of-end" name="end" type="date" required aria-describedby="of-end-error" />
+                    <p class="field__error" id="of-end-error" hidden>Choose an end date.</p>
+                  </div>
+                </div>
+                <button class="btn btn--primary" type="submit">Send for approval</button>
+              </form>
+            </div>
+          </section>
+
+          <section data-view="marketing/journeys" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Campaigns and journeys</h1>
+                <p class="lead">Who hears from us, through which channel, and what happens next depending on how they respond.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <h2>Rollover outreach</h2>
+                <p class="note"><span class="chip chip--plain">Draft</span> Starts once approved. Goal: rollover started within 60 days.</p>
+              </div>
+              <div class="scroll" role="region" aria-label="Rollover outreach journey" tabindex="0">
+                <div class="journey">
+                  <div class="journey__entry">
+                    <div class="node node--audience">Audience<b>Rollover prospects</b>18,400 members</div>
+                    <div class="node node--split">Split<b>By engagement</b>Activity in the last 90 days</div>
+                  </div>
+                  <ul class="journey__lanes">
+                    <li>
+                      <p class="lane__label">High engagement <span>5,900 members</span></p>
+                      <ol class="lane__steps">
+                        <li class="node node--message">Email<b>Your rollover guide</b></li>
+                        <li class="node node--wait">Wait<b>3 days</b></li>
+                        <li class="node node--reward">Offer<b>Year-end rollover bonus</b></li>
+                        <li class="node node--goal">Goal<b>Rollover started</b></li>
+                      </ol>
+                    </li>
+                    <li>
+                      <p class="lane__label">Medium engagement <span>8,100 members</span></p>
+                      <ol class="lane__steps">
+                        <li class="node node--message">App message<b>See what combining accounts could do</b></li>
+                        <li class="node node--wait">Wait<b>5 days</b></li>
+                        <li class="node node--message">Email<b>Your rollover guide</b></li>
+                        <li class="node node--goal">Goal<b>Rollover started</b></li>
+                      </ol>
+                    </li>
+                    <li>
+                      <p class="lane__label">Low engagement <span>4,400 members</span></p>
+                      <ol class="lane__steps">
+                        <li class="node node--message">Task for an advisor<b>Call to introduce rollovers</b></li>
+                        <li class="node node--wait">Wait<b>7 days</b></li>
+                        <li class="node node--message">Email<b>Your rollover guide</b></li>
+                        <li class="node node--goal">Goal<b>Rollover started</b></li>
+                      </ol>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <ul class="legend">
+                <li><span class="swatch" style="background: var(--green)"></span>Audience</li>
+                <li><span class="swatch" style="background: var(--marine)"></span>Split</li>
+                <li><span class="swatch" style="background: var(--white)"></span>Message or task</li>
+                <li><span class="swatch" style="background: var(--sand)"></span>Wait</li>
+                <li><span class="swatch" style="background: var(--lime)"></span>Offer</li>
+                <li><span class="swatch" style="background: var(--evergreen)"></span>Goal</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card__head"><h2>Campaigns</h2></div>
+              <div class="scroll" role="region" aria-label="Campaigns" tabindex="0">
+                <table class="table">
+                  <thead>
+                    <tr><th scope="col">Campaign</th><th scope="col">Audience</th><th scope="col" class="num">Members reached</th><th scope="col">Result</th><th scope="col">Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Welcome to loyalty</th><td>New members</td><td class="num">96,400</td><td>34% activated an offer</td><td><span class="chip chip--good">Running</span></td></tr>
+                    <tr><th scope="row">Quiet for 90 days</th><td>No login in 90 days</td><td class="num">57,800</td><td>9% came back</td><td><span class="chip chip--good">Running</span></td></tr>
+                    <tr><th scope="row">Tier upgrade nudge</th><td>Within 10% of the next tier</td><td class="num">41,200</td><td>18% moved up a tier</td><td><span class="chip chip--good">Running</span></td></tr>
+                    <tr><th scope="row">Rollover outreach</th><td>Rollover prospects</td><td class="num">Not started</td><td>Not started</td><td><span class="chip chip--plain">Draft</span></td></tr>
+                    <tr><th scope="row">Your year in review</th><td>All members</td><td class="num">Not started</td><td>Starts December 28</td><td><span class="chip chip--plain">Scheduled</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="marketing/audiences" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Audiences</h1>
+                <p class="lead">Groups of members you can point an offer or a campaign at. Each one is a rule, so it stays up to date on its own.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--main">
+              <div class="card">
+                <div class="card__head"><h2>Saved audiences</h2></div>
+                <div class="scroll" role="region" aria-label="Saved audiences" tabindex="0">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">Audience</th><th scope="col" class="num">Members</th><th scope="col">Share of all members</th><th scope="col">Used by</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">All members</th><td class="num">1,240,000</td><td class="num">100%<div class="bar bar--inline"><span style="--v: 100"></span></div></td><td>Refer a friend, Your year in review</td></tr>
+                      <tr><th scope="row">Premier and Signature</th><td class="num">257,000</td><td class="num">20.7%<div class="bar bar--inline"><span style="--v: 20.7"></span></div></td><td>Advisor check-in challenge</td></tr>
+                      <tr><th scope="row">New members<span class="cell-sub">Joined in the last 90 days</span></th><td class="num">96,400</td><td class="num">7.8%<div class="bar bar--inline"><span style="--v: 7.8"></span></div></td><td>Welcome to loyalty</td></tr>
+                      <tr><th scope="row">No login in 90 days</th><td class="num">57,800</td><td class="num">4.7%<div class="bar bar--inline"><span style="--v: 4.7"></span></div></td><td>Quiet for 90 days</td></tr>
+                      <tr><th scope="row">Within 10% of the next tier</th><td class="num">41,200</td><td class="num">3.3%<div class="bar bar--inline"><span style="--v: 3.3"></span></div></td><td>Tier upgrade nudge</td></tr>
+                      <tr class="is-selected"><th scope="row">Rollover prospects<span class="cell-sub">Selected</span></th><td class="num">18,400</td><td class="num">1.5%<div class="bar bar--inline"><span style="--v: 1.5"></span></div></td><td>Year-end rollover bonus, Rollover outreach</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card stack">
+                <div>
+                  <h2>Rollover prospects</h2>
+                  <p class="note">18,400 members today. Recounted every night.</p>
+                </div>
+                <div>
+                  <h3>Include members who match all of these</h3>
+                  <ul class="list" style="margin-top: 12px">
+                    <li><span>Has a retirement plan from a former employer held elsewhere</span></li>
+                    <li><span>Tier is Core, Plus or Premier</span></li>
+                    <li><span>Last advisor meeting was more than 180 days ago</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>Always leave out</h3>
+                  <ul class="list" style="margin-top: 12px">
+                    <li><span>Accounts under fraud review</span></li>
+                    <li><span>Members who opted out of marketing</span></li>
+                  </ul>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn--primary" type="button" data-demo="Audience opened for editing.">Edit rules</button>
+                  <button class="btn btn--secondary" type="button" data-demo="Audience copied.">Make a copy</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="marketing/challenges" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Challenges and badges</h1>
+                <p class="lead">Multi-step goals that turn good financial habits into progress a member can see.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--3">
+              <div class="card">
+                <h2>Get set up</h2>
+                <p class="note">5,000 points and the Foundation badge</p>
+                <ol class="challenge__steps">
+                  <li>Complete your profile<span class="num cell-sub">212,000 members</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li>Add a beneficiary<span class="num cell-sub">158,000 members</span><div class="bar"><span style="--v: 75"></span></div></li>
+                  <li>Set up automatic investing<span class="num cell-sub">96,000 members</span><div class="bar"><span style="--v: 45"></span></div></li>
+                </ol>
+                <p><strong>45%</strong> of members who start finish all three steps.</p>
+              </div>
+              <div class="card">
+                <h2>Advisor check-in</h2>
+                <p class="note">5,000 points and the Planner badge</p>
+                <ol class="challenge__steps">
+                  <li>First meeting this year<span class="num cell-sub">24,900 members</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li>Second meeting this year<span class="num cell-sub">8,960 members</span><div class="bar"><span style="--v: 36"></span></div></li>
+                </ol>
+                <p><strong>36%</strong> of members who start meet twice.</p>
+              </div>
+              <div class="card">
+                <h2>Learning streak</h2>
+                <p class="note">500 points a month, and the Scholar badge at month four</p>
+                <ol class="challenge__steps">
+                  <li>One month<span class="num cell-sub">31,400 members</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li>Two months in a row<span class="num cell-sub">17,900 members</span><div class="bar"><span style="--v: 57"></span></div></li>
+                  <li>Three months in a row<span class="num cell-sub">10,700 members</span><div class="bar"><span style="--v: 34"></span></div></li>
+                  <li>Four months in a row<span class="num cell-sub">6,900 members</span><div class="bar"><span style="--v: 22"></span></div></li>
+                </ol>
+                <p><strong>22%</strong> of members who start reach four months.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head"><h2>Badges</h2><p class="note">Members who hold each one</p></div>
+              <ul class="badges">
+                <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span><b>Foundation</b><span class="num">96,000</span></li>
+                <li><span class="badge badge--evergreen"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span><b>Planner</b><span class="num">8,960</span></li>
+                <li><span class="badge badge--marine"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span><b>Scholar</b><span class="num">6,900</span></li>
+                <li><span class="badge badge--gold"><svg class="icon" aria-hidden="true"><use href="#i-merge" /></svg></span><b>Consolidator</b><span class="num">15,660</span></li>
+                <li><span class="badge badge--lime"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg></span><b>Connector</b><span class="num">4,250</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ============================== EXECUTIVE ============================== -->
+
+          <section data-view="executive/summary" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Loyalty at a glance</h1>
+                <p class="lead">Fourth quarter 2026, through December 6.</p>
+              </div>
+            </div>
+
+            <div class="hero on-dark">
+              <figure class="chart" data-chart="line">
+                <script type="application/json">
+                  {
+                    "label": "Share of members active in the program each month in 2026. It rose from 41% in January to 58% in December, passing the 50% target in July.",
+                    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                    "series": [
+                      { "name": "Active members", "values": [41, 43, 44, 46, 47, 49, 51, 52, 54, 55, 57, 58], "color": "lime" },
+                      { "name": "Target", "values": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50], "color": "white", "dash": true }
+                    ],
+                    "min": 30,
+                    "max": 60,
+                    "step": 10,
+                    "unit": "%",
+                    "theme": "dark"
+                  }
+                </script>
+                <figcaption>
+                  <h2>More members are taking part every month</h2>
+                  <p class="note">Share of enrolled members who did at least one loyalty activity in the month</p>
+                </figcaption>
+              </figure>
+              <dl class="hero__stats">
+                <div><dt>Enrolled members</dt><dd><b>1.24M</b>86,000 joined this quarter</dd></div>
+                <div><dt>Still with Fidelity after a year</dt><dd><b>96.1%</b>4.2 points above customers who are not enrolled</dd></div>
+                <div><dt>New assets from members</dt><dd><b>$3.1B</b>Net, this quarter</dd></div>
+              </dl>
+            </div>
+
+            <div class="grid grid--3">
+              <div class="card">
+                <div class="card__head"><h2>Members by tier</h2></div>
+                <div class="mix" role="img" aria-label="Core 49%, Plus 30%, Premier 16%, Signature 5%">
+                  <span class="tier--core" style="--v: 49"></span>
+                  <span class="tier--plus" style="--v: 30"></span>
+                  <span class="tier--premier" style="--v: 16"></span>
+                  <span class="tier--signature" style="--v: 5"></span>
+                </div>
+                <ul class="legend">
+                  <li><span class="swatch tier--core"></span>Core 49%</li>
+                  <li><span class="swatch tier--plus"></span>Plus 30%</li>
+                  <li><span class="swatch tier--premier"></span>Premier 16%</li>
+                  <li><span class="swatch tier--signature"></span>Signature 5%</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>Offers members finished most</h2><p class="note">This quarter</p></div>
+                <ul class="bars">
+                  <li class="bars__row"><span>Automatic investing starter</span><span class="num">35,670</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li class="bars__row"><span>Consolidation bonus</span><span class="num">15,660</span><div class="bar"><span style="--v: 44"></span></div></li>
+                  <li class="bars__row"><span>Advisor check-in challenge</span><span class="num">8,960</span><div class="bar"><span style="--v: 25"></span></div></li>
+                  <li class="bars__row"><span>Refer a friend</span><span class="num">4,250</span><div class="bar"><span style="--v: 12"></span></div></li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>What changed this quarter</h2></div>
+                <ul class="insights">
+                  <li>Automatic investing starter became the most-finished offer, ahead of the Consolidation bonus.</li>
+                  <li>Signature members hold 3.4 products on average. Core members hold 1.6.</li>
+                  <li>Rewards needing a manual fix fell from 2.1% to 1.4% after tracking was repaired.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="executive/customers" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Customer insights</h1>
+                <p class="lead">Who takes part, how far they get, and who is starting to drift away.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--2">
+              <div class="card">
+                <figure class="chart" data-chart="line">
+                  <script type="application/json">
+                    {
+                      "label": "Share of customers still with Fidelity, by months since joining. After 12 months, 96.1% of members in the program remain, against 91.9% of customers who are not enrolled.",
+                      "labels": ["0", "2", "4", "6", "8", "10", "12"],
+                      "series": [
+                        { "name": "In the program", "values": [100, 99.3, 98.7, 98.1, 97.5, 96.8, 96.1], "color": "green" },
+                        { "name": "Not enrolled", "values": [100, 98.5, 97.1, 95.8, 94.5, 93.2, 91.9], "color": "charcoal", "dash": true }
+                      ],
+                      "min": 90,
+                      "max": 100,
+                      "step": 2,
+                      "unit": "%",
+                      "theme": "light"
+                    }
+                  </script>
+                  <figcaption>
+                    <h2>Members in the program stay longer</h2>
+                    <p class="note">Share still with Fidelity, by months since joining</p>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>How far members get</h2><p class="note">This year, all offers</p></div>
+                <ol class="funnel">
+                  <li>Enrolled<span class="funnel__bar" style="--v: 100">1,240,000</span></li>
+                  <li>Activated an offer<span class="funnel__bar" style="--v: 34">418,000</span></li>
+                  <li>Finished an offer<span class="funnel__bar" style="--v: 15">183,900</span></li>
+                  <li>Used their points<span class="funnel__bar" style="--v: 10">121,400</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="grid grid--2">
+              <div class="card">
+                <div class="card__head"><h2>Products held, by tier</h2><p class="note">Average per member</p></div>
+                <ul class="bars">
+                  <li class="bars__row"><span>Core</span><span class="num">1.6</span><div class="bar"><span class="tier--core" style="--v: 47; border: 1.5px solid var(--evergreen)"></span></div></li>
+                  <li class="bars__row"><span>Plus</span><span class="num">2.2</span><div class="bar"><span class="tier--plus" style="--v: 65"></span></div></li>
+                  <li class="bars__row"><span>Premier</span><span class="num">2.9</span><div class="bar"><span class="tier--premier" style="--v: 85"></span></div></li>
+                  <li class="bars__row"><span>Signature</span><span class="num">3.4</span><div class="bar"><span class="tier--signature" style="--v: 100"></span></div></li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="card__head"><h2>Members showing signs of drifting</h2><p class="note">A member can appear in more than one row</p></div>
+                <ul class="bars">
+                  <li class="bars__row"><span>No login in 90 days</span><span class="num">57,800</span><div class="bar bar--sunrise"><span style="--v: 100"></span></div></li>
+                  <li class="bars__row"><span>No advisor contact in 180 days</span><span class="num">44,100</span><div class="bar bar--sunrise"><span style="--v: 76"></span></div></li>
+                  <li class="bars__row"><span>Likely to drop a tier at renewal</span><span class="num">12,600</span><div class="bar bar--sunrise"><span style="--v: 22"></span></div></li>
+                  <li class="bars__row"><span>Low satisfaction score</span><span class="num">9,300</span><div class="bar bar--sunrise"><span style="--v: 16"></span></div></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="executive/offers" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Offer performance</h1>
+                <p class="lead">What each offer cost in points, what members did in return, and how often it needed a manual fix.</p>
+              </div>
+            </div>
+
+            <div class="grid grid--kpi">
+              <div class="card">
+                <p class="kpi__label">Rewards issued</p>
+                <p class="kpi__value">64,540</p>
+                <p class="kpi__meta">This quarter, top four offers</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Assets linked to offers</p>
+                <p class="kpi__value">$1.9B</p>
+                <p class="kpi__meta">Moved in by members who finished an offer</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Rewards needing a manual fix</p>
+                <p class="kpi__value">1.4%</p>
+                <p class="kpi__meta">Down from 2.1% last quarter</p>
+              </div>
+              <div class="card">
+                <p class="kpi__label">Points not yet used</p>
+                <p class="kpi__value">144M</p>
+                <p class="kpi__meta">Issued since July, less points used</p>
+              </div>
+            </div>
+
+            <div class="grid">
+              <div class="card">
+                <figure class="chart" data-chart="bar">
+                  <script type="application/json">
+                    {
+                      "label": "Points issued and points used each month, in millions. Issued rose from 58 in July to 81 in December. Used rose from 36 to 56.",
+                      "labels": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                      "series": [
+                        { "name": "Issued", "values": [58, 62, 66, 71, 74, 81], "color": "green" },
+                        { "name": "Used", "values": [36, 39, 42, 46, 49, 56], "color": "evergreen" }
+                      ],
+                      "min": 0,
+                      "max": 100,
+                      "step": 25,
+                      "theme": "light"
+                    }
+                  </script>
+                  <figcaption>
+                    <h2>Points issued and used</h2>
+                    <p class="note">Millions of points each month</p>
+                    <ul class="legend">
+                      <li><span class="swatch" style="background: var(--green)"></span>Issued, 412M since July</li>
+                      <li><span class="swatch" style="background: var(--evergreen)"></span>Used, 268M since July</li>
+                    </ul>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="card">
+                <div class="card__head"><h2>By offer</h2><p class="note">This quarter</p></div>
+                <div class="scroll" role="region" aria-label="Performance by offer" tabindex="0">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">Offer</th><th scope="col" class="num">Activated</th><th scope="col" class="num">Finished</th><th scope="col">Finish rate</th><th scope="col" class="num">Assets linked</th><th scope="col" class="num">Manual fixes</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Automatic investing starter</th><td class="num">61,500</td><td class="num">35,670</td><td class="num">58%<div class="bar bar--inline"><span style="--v: 58"></span></div></td><td class="num">$214M</td><td class="num">0.6%</td></tr>
+                      <tr><th scope="row">Consolidation bonus</th><td class="num">38,200</td><td class="num">15,660</td><td class="num">41%<div class="bar bar--inline"><span style="--v: 41"></span></div></td><td class="num">$1.3B</td><td class="num">2.9%</td></tr>
+                      <tr><th scope="row">Advisor check-in challenge</th><td class="num">24,900</td><td class="num">8,960</td><td class="num">36%<div class="bar bar--inline"><span style="--v: 36"></span></div></td><td class="num">$288M</td><td class="num">0.9%</td></tr>
+                      <tr><th scope="row">Refer a friend</th><td class="num">19,300</td><td class="num">4,250</td><td class="num">22%<div class="bar bar--inline"><span style="--v: 22"></span></div></td><td class="num">$98M</td><td class="num">3.4%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================== CUSTOMER ============================== -->
+
+          <section data-view="customer/web" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Rewards on the web</h1>
+                <p class="lead">What Jordan, a Premier member, sees after signing in on a computer.</p>
+              </div>
+            </div>
+
+            <div class="frame">
+              <div class="frame__bar">
+                <span class="frame__brand" translate="no">Fidelity</span>
+                <span style="display: flex; align-items: center; gap: 12px">
+                  <span class="num"><strong>48,250</strong> points</span>
+                  <span class="avatar" aria-hidden="true">JE</span>
+                </span>
+              </div>
+
+              <div class="cx">
+                <h2 class="cx__hello" style="margin-bottom: -16px">Welcome back, Jordan</h2>
+
+                <div class="status on-dark">
+                  <div>
+                    <p class="status__tier">Premier member</p>
+                    <p class="status__points">48,250</p>
+                    <p>points earned in the last 12 months</p>
+                  </div>
+                  <div>
+                    <p class="status__next">11,750 points to Signature</p>
+                    <ol class="climb" aria-label="Your progress through the tiers">
+                      <li><div class="climb__seg"><span style="--v: 100"></span></div>Core</li>
+                      <li><div class="climb__seg"><span style="--v: 100"></span></div>Plus</li>
+                      <li><div class="climb__seg"><span style="--v: 61"></span></div><strong>Premier, you are here</strong></li>
+                      <li><div class="climb__seg"><span style="--v: 0"></span></div>Signature at 60,000</li>
+                    </ol>
+                    <p style="margin-top: 12px">Premier is yours through October 2027.</p>
+                  </div>
+                </div>
+
+                <section aria-labelledby="cx-offers">
+                  <h2 id="cx-offers">Offers for you</h2>
+                  <ul class="offers">
+                    <li class="offer">
+                      <h3>Bring an outside account to Fidelity</h3>
+                      <p class="offer__reward">Earn 15,000 points</p>
+                      <p>Move an account from another firm by January 31. This one offer would take you to Signature.</p>
+                      <button class="btn btn--primary" type="button" data-demo="Offer activated.">Activate offer</button>
+                    </li>
+                    <li class="offer">
+                      <h3>Meet with your advisor twice this year</h3>
+                      <p class="offer__reward">Earn 5,000 points and the Planner badge</p>
+                      <div>
+                        <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
+                        <p class="note" style="margin-top: 6px">1 of 2 meetings done. Ends December 31.</p>
+                      </div>
+                      <span class="chip chip--good">Activated</span>
+                    </li>
+                    <li class="offer">
+                      <h3>Refer a friend</h3>
+                      <p class="offer__reward">Earn 10,000 points for each friend</p>
+                      <p>When a friend opens and funds an account, you both earn. Up to 5 friends a year.</p>
+                      <button class="btn btn--secondary" type="button" data-demo="Referral link copied.">Copy your link</button>
+                    </li>
+                  </ul>
+                </section>
+
+                <section aria-labelledby="cx-challenges">
+                  <h2 id="cx-challenges">Your challenges</h2>
+                  <ul class="offers">
+                    <li class="offer">
+                      <h3>Get set up</h3>
+                      <div>
+                        <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                        <p class="note" style="margin-top: 6px">3 of 3 steps done. You earned 5,000 points and the Foundation badge.</p>
+                      </div>
+                      <span class="chip chip--good">Completed</span>
+                    </li>
+                    <li class="offer">
+                      <h3>Learning streak</h3>
+                      <div>
+                        <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                        <p class="note" style="margin-top: 6px">2 of 4 months in a row. Join one event in December to keep it going.</p>
+                      </div>
+                      <button class="btn btn--secondary" type="button" data-demo="December events opened.">See December events</button>
+                    </li>
+                  </ul>
+                </section>
+
+                <section aria-labelledby="cx-badges">
+                  <h2 id="cx-badges">Your badges</h2>
+                  <ul class="badges">
+                    <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span><b>Foundation</b>Earned in March</li>
+                    <li><span class="badge badge--locked"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span><b>Planner</b>1 meeting to go</li>
+                    <li><span class="badge badge--locked"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span><b>Scholar</b>2 months to go</li>
+                    <li><span class="badge badge--locked"><svg class="icon" aria-hidden="true"><use href="#i-merge" /></svg></span><b>Consolidator</b>Not started</li>
+                  </ul>
+                </section>
+
+                <section aria-labelledby="cx-redeem">
+                  <h2 id="cx-redeem">Use your points</h2>
+                  <ul class="tiles">
+                    <li class="tile"><h3>Credit toward advisory fees</h3><span>From 10,000 points</span></li>
+                    <li class="tile"><h3>Give to a charity</h3><span>From 2,500 points</span></li>
+                    <li class="tile"><h3>Gift cards</h3><span>From 5,000 points</span></li>
+                    <li class="tile"><h3>Events and experiences</h3><span>From 20,000 points</span></li>
+                  </ul>
+                </section>
+
+                <section aria-labelledby="cx-activity">
+                  <h2 id="cx-activity">Recent activity</h2>
+                  <div class="scroll" role="region" aria-label="Recent activity" tabindex="0">
+                    <table class="table" style="font-size: 1rem">
+                      <thead><tr><th scope="col">Date</th><th scope="col">What happened</th><th scope="col" class="num">Points</th></tr></thead>
+                      <tbody>
+                        <tr><td>December 2</td><td>Met with your advisor</td><td class="num">+1,000</td></tr>
+                        <tr><td>November 18</td><td>Joined a learning event</td><td class="num">+500</td></tr>
+                        <tr><td>November 5</td><td>Chose a gift card</td><td class="num">−5,000</td></tr>
+                        <tr><td>October 21</td><td>Completed a planning session</td><td class="num">+2,500</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <p class="cx__foot">Sample content for a product demonstration. The offers, rewards and point values shown are placeholders, not real Fidelity offers.</p>
+              </div>
+            </div>
+          </section>
+
+          <section data-view="customer/mobile" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Rewards in the app</h1>
+                <p class="lead">The same account on a phone. Scroll inside the phone to see the rest.</p>
+              </div>
+            </div>
+
+            <div class="phone-stage">
+              <div class="phone">
+                <div class="frame__bar">
+                  <span class="frame__brand" translate="no">Fidelity</span>
+                  <span class="avatar" aria-hidden="true">JE</span>
+                </div>
+
+                <div class="phone__screen" role="region" aria-label="App screen" tabindex="0">
+                  <div class="status on-dark">
+                    <div>
+                      <p class="status__tier">Premier member</p>
+                      <p class="status__points">48,250</p>
+                      <p>points earned in the last 12 months</p>
+                    </div>
+                    <div>
+                      <p class="status__next">11,750 points to Signature</p>
+                      <ol class="climb" aria-label="Your progress through the tiers">
+                        <li><div class="climb__seg"><span style="--v: 100"></span></div>Core</li>
+                        <li><div class="climb__seg"><span style="--v: 100"></span></div>Plus</li>
+                        <li><div class="climb__seg"><span style="--v: 61"></span></div><strong>Premier</strong></li>
+                        <li><div class="climb__seg"><span style="--v: 0"></span></div>Signature</li>
+                      </ol>
+                    </div>
+                  </div>
+
+                  <section aria-labelledby="app-challenges">
+                    <h2 id="app-challenges">Your challenges</h2>
+                    <ul class="offers">
+                      <li class="offer">
+                        <h3>Meet with your advisor twice</h3>
+                        <div>
+                          <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
+                          <p class="note" style="margin-top: 6px">1 of 2 meetings done. Ends December 31.</p>
+                        </div>
+                        <button class="btn btn--primary" type="button" data-demo="Meeting request started.">Book a meeting</button>
+                      </li>
+                      <li class="offer">
+                        <h3>Learning streak</h3>
+                        <div>
+                          <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                          <p class="note" style="margin-top: 6px">2 of 4 months in a row.</p>
+                        </div>
+                        <button class="btn btn--secondary" type="button" data-demo="December events opened.">See December events</button>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <section aria-labelledby="app-offers">
+                    <h2 id="app-offers">Offers for you</h2>
+                    <ul class="offers">
+                      <li class="offer">
+                        <h3>Bring an outside account to Fidelity</h3>
+                        <p class="offer__reward">Earn 15,000 points</p>
+                        <p>Move an account from another firm by January 31.</p>
+                        <button class="btn btn--primary" type="button" data-demo="Offer activated.">Activate offer</button>
+                      </li>
+                      <li class="offer">
+                        <h3>Refer a friend</h3>
+                        <p class="offer__reward">Earn 10,000 points for each friend</p>
+                        <button class="btn btn--secondary" type="button" data-demo="Referral link copied.">Copy your link</button>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <p class="cx__foot">Sample content. Not real Fidelity offers.</p>
+                </div>
+
+                <!-- Picture of the app's tab bar. Not interactive in this demo, so it is hidden from assistive technology. -->
+                <div class="phone__tabs" aria-hidden="true">
+                  <span>Home</span><span>Investing</span><b>Rewards</b><span>Planning</span><span>Discover</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card__head"><h2>What changes on a phone</h2></div>
+                <ul class="insights">
+                  <li><strong>The next step comes first.</strong> Challenges a member can act on today sit above the offers.</li>
+                  <li><strong>The numbers are the same.</strong> Points, tier and progress match the web page.</li>
+                  <li><strong>Rewards has its own tab.</strong> It sits beside Home, Investing, Planning and Discover.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
