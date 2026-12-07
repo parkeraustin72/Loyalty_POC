@@ -387,18 +387,36 @@ h1:focus {
   font-size: 0.8125rem;
 }
 
-/* ---------- KPI ---------- */
+/* ---------- KPI: solid tiles, coloured by position ---------- */
+.grid--kpi > .card {
+  background: var(--green);
+  color: var(--white);
+}
+
+.grid--kpi > .card:nth-child(2) {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.grid--kpi > .card:nth-child(3) {
+  background: var(--aqua);
+  color: var(--black);
+}
+
+.grid--kpi > .card:nth-child(4) {
+  background: var(--evergreen);
+  color: var(--white);
+}
+
 .kpi__label {
-  color: var(--evergreen);
-  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .kpi__value {
-  margin: 6px 0 2px;
-  font: 600 2.25rem/1.1 var(--font-display);
+  margin: 4px 0;
+  font: 700 3rem/1.05 var(--font-display);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .kpi__meta {
@@ -790,47 +808,6 @@ h1:focus {
   content: "Fix this: ";
 }
 
-/* ---------- Admin: reward pipeline ---------- */
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  counter-reset: stage;
-}
-
-.pipeline > li {
-  padding: 16px;
-  background: var(--mist);
-  counter-increment: stage;
-}
-
-.pipeline > li:first-child {
-  border-radius: var(--r-md) 0 0 var(--r-md);
-}
-
-.pipeline > li:last-child {
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-}
-
-.pipeline__name {
-  font-weight: 600;
-}
-
-.pipeline__name::before {
-  content: counter(stage) ". ";
-  color: var(--evergreen);
-}
-
-.pipeline__value {
-  font: 600 1.5rem/1.2 var(--font-display);
-  font-variant-numeric: tabular-nums;
-}
-
-.pipeline__state {
-  margin-top: 6px;
-  font-size: 0.8125rem;
-}
-
 /* ---------- Tier ladder: four greens, light to dark, used wherever tiers appear ---------- */
 .tier--core {
   background: var(--sand);
@@ -1047,63 +1024,6 @@ h1:focus {
 }
 
 /* ---------- Marketing: challenges and badges ---------- */
-.badge {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--white);
-}
-
-.badge .icon {
-  width: 26px;
-  height: 26px;
-}
-
-.badge--evergreen {
-  background: var(--evergreen);
-}
-
-.badge--marine {
-  background: var(--marine);
-}
-
-.badge--gold {
-  background: var(--gold);
-  color: var(--black);
-}
-
-.badge--lime {
-  background: var(--lime);
-  color: var(--black);
-}
-
-.badge--locked {
-  border: 2px dashed var(--charcoal);
-  background: var(--white);
-  color: var(--black);
-}
-
-.badges {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 16px;
-}
-
-.badges li {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  text-align: center;
-  font-size: 0.8125rem;
-}
-
-.badges b {
-  font-size: 0.875rem;
-}
 
 .challenge__steps {
   display: grid;
@@ -1217,84 +1137,7 @@ h1:focus {
   font-size: 1.0625rem;
 }
 
-.status {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 32px;
-  align-items: center;
-  padding: 28px 32px;
-  border-radius: var(--r-xl);
-  background: var(--evergreen);
-  color: var(--white);
-}
-
-.status__tier {
-  color: var(--lime);
-  font-weight: 600;
-}
-
-.status__points {
-  font: 600 3rem/1.05 var(--font-display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-.status__next {
-  margin-bottom: 10px;
-  font-weight: 600;
-}
-
 /* Tier progress on Evergreen: white-outlined segments, Lime fill. */
-.climb {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.climb li {
-  font-size: 0.8125rem;
-}
-
-.climb__seg {
-  height: 14px;
-  margin-bottom: 6px;
-  border: 2px solid var(--white);
-  border-radius: 999px;
-}
-
-.climb__seg > span {
-  display: block;
-  width: calc(var(--v) * 1%);
-  height: 100%;
-  border-radius: inherit;
-  background: var(--lime);
-}
-
-.offers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-}
-
-.offer {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 20px;
-  border-radius: var(--r-lg);
-  background: var(--mist);
-}
-
-.offer__reward {
-  color: var(--evergreen);
-  font-weight: 600;
-}
-
-.offer .btn,
-.offer .chip {
-  align-self: flex-start;
-  margin-top: auto;
-}
 
 .tiles {
   display: grid;
@@ -1354,14 +1197,25 @@ h1:focus {
   padding: 16px 18px 12px;
 }
 
-.phone .status {
+.phone .level {
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  padding: 22px 20px;
+  gap: 16px;
+  justify-items: center;
+  padding: 24px 20px;
+  text-align: center;
 }
 
-.phone .status__points {
+.phone .level__dial {
+  width: 220px;
+}
+
+.phone .level__center b {
   font-size: 2.5rem;
+}
+
+.phone .quest {
+  gap: 12px;
+  padding: 16px;
 }
 
 .phone h2 {
@@ -1400,7 +1254,7 @@ h1:focus {
   display: none;
 }
 
-/* ---------- Bolder building blocks (second pass) ---------- */
+/* ---------- Bolder building blocks ---------- */
 
 /* Text for screen readers only. */
 .visually-hidden {
@@ -1437,6 +1291,26 @@ h1:focus {
   letter-spacing: -0.05em;
 }
 
+/* Longer figures, such as 418,000, are set smaller so they stay on one line. */
+.stage__figure--long {
+  font-size: clamp(3.25rem, 5.4vw, 5rem);
+  line-height: 1;
+}
+
+.stage h3 {
+  margin-bottom: 16px;
+  font-size: 1.125rem;
+}
+
+/* Bars on the dark stage. */
+.stage .bar {
+  background: var(--green);
+}
+
+.stage .bar > span {
+  background: var(--lime);
+}
+
 .stage h2 {
   margin-bottom: 8px;
   font-size: 1.75rem;
@@ -1471,6 +1345,16 @@ h1:focus {
 
 .boldtile--aqua {
   background: var(--aqua);
+  color: var(--black);
+}
+
+.boldtile--gold {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.boldtile--sunrise {
+  background: var(--sunrise);
   color: var(--black);
 }
 
@@ -1719,7 +1603,7 @@ h1:focus {
 
 .medals {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 24px 16px;
   justify-items: center;
   list-style: none;
@@ -1861,6 +1745,22 @@ h1:focus {
   animation-delay: 0.7s;
 }
 
+.lively .funnel li {
+  animation: rise 0.5s 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.lively .funnel li:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.lively .funnel li:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.lively .funnel li:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
 /* Each lit segment of the dial has its own delay, set where the dial is drawn. */
 .lively .ring__seg--on {
   animation: light 0.3s backwards;
@@ -1961,15 +1861,9 @@ h1:focus {
   }
 
   .grid--2,
-  .pipeline,
   .ladder,
-  .status,
   .form__row {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pipeline > li {
-    border-radius: var(--r-md) !important;
   }
 
   .ladder > li .ladder__step {
@@ -2005,10 +1899,6 @@ h1:focus {
 
   .level h2 {
     font-size: 1.75rem;
-  }
-
-  .medals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .btn,

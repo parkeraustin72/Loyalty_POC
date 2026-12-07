@@ -90,7 +90,7 @@
 
           <!-- ============================== ADMIN & OPS ============================== -->
 
-          <section data-view="admin/overview">
+          <section class="lively" data-view="admin/overview">
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Operations today</h1>
@@ -98,61 +98,29 @@
               </div>
             </div>
 
-            <div class="grid grid--kpi">
-              <div class="card">
-                <p class="kpi__label">Open exceptions</p>
-                <p class="kpi__value">42</p>
-                <p class="kpi__meta">6 have waited more than 5 days</p>
+            <div class="stage on-dark">
+              <div>
+                <p class="stage__kicker">Rewards issued today</p>
+                <p class="stage__figure stage__figure--long" data-count>1,284</p>
+                <h2>99.2% went out on the first attempt</h2>
+                <p>Counted since midnight.</p>
               </div>
-              <div class="card">
-                <p class="kpi__label">Awaiting approval</p>
-                <p class="kpi__value">9</p>
-                <p class="kpi__meta">8 you can review, 1 is your own request</p>
-              </div>
-              <div class="card">
-                <p class="kpi__label">Fraud alerts to review</p>
-                <p class="kpi__value">17</p>
-                <p class="kpi__meta">312,000 points on hold</p>
-              </div>
-              <div class="card">
-                <p class="kpi__label">Rewards issued today</p>
-                <p class="kpi__value">1,284</p>
-                <p class="kpi__meta">99.2% issued on the first attempt</p>
+              <div>
+                <h3>From registration to reward</h3>
+                <ul class="bars">
+                  <li class="bars__row"><span>Registered for an offer</span><span class="num">2,140</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li class="bars__row"><span>Passed the eligibility rules</span><span class="num">1,986</span><div class="bar"><span style="--v: 93"></span></div></li>
+                  <li class="bars__row"><span>Qualifying activity matched</span><span class="num">1,402</span><div class="bar"><span style="--v: 66"></span></div></li>
+                  <li class="bars__row"><span>Rewards issued</span><span class="num">1,284</span><div class="bar"><span style="--v: 60"></span></div></li>
+                </ul>
               </div>
             </div>
 
-            <div class="card">
-              <div class="card__head">
-                <h2>Reward pipeline</h2>
-                <p class="note">The four stages every reward passes through, counted since midnight</p>
-              </div>
-              <ol class="pipeline">
-                <li>
-                  <p class="pipeline__name">Registration</p>
-                  <p class="pipeline__value">2,140</p>
-                  <p class="pipeline__state">members registered for an offer</p>
-                  <p class="pipeline__state"><span class="chip chip--good">Healthy</span></p>
-                </li>
-                <li>
-                  <p class="pipeline__name">Eligibility</p>
-                  <p class="pipeline__value">1,986</p>
-                  <p class="pipeline__state">passed the eligibility rules</p>
-                  <p class="pipeline__state"><span class="chip chip--good">Healthy</span></p>
-                </li>
-                <li>
-                  <p class="pipeline__name">Tracking</p>
-                  <p class="pipeline__value">1,402</p>
-                  <p class="pipeline__state">qualifying activities matched</p>
-                  <p class="pipeline__state"><span class="chip chip--urgent">14 unmatched</span></p>
-                </li>
-                <li>
-                  <p class="pipeline__name">Fulfillment</p>
-                  <p class="pipeline__value">1,284</p>
-                  <p class="pipeline__state">rewards issued</p>
-                  <p class="pipeline__state"><span class="chip chip--good">Healthy</span></p>
-                </li>
-              </ol>
-            </div>
+            <dl class="boldtiles">
+              <div class="boldtile boldtile--sunrise"><dt>Open exceptions</dt><dd><b data-count>42</b>6 have waited more than 5 days</dd></div>
+              <div class="boldtile boldtile--gold"><dt>Awaiting approval</dt><dd><b data-count>9</b>8 you can review, 1 is your own request</dd></div>
+              <div class="boldtile"><dt>Fraud alerts to review</dt><dd><b data-count>17</b>312,000 points on hold</dd></div>
+            </dl>
 
             <div class="grid grid--3">
               <div class="card">
@@ -185,7 +153,7 @@
             </div>
           </section>
 
-          <section data-view="admin/exceptions" hidden>
+          <section class="lively" data-view="admin/exceptions" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Offer exceptions</h1>
@@ -314,7 +282,7 @@
             </div>
           </section>
 
-          <section data-view="admin/fraud" hidden>
+          <section class="lively" data-view="admin/fraud" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Fraud and abuse</h1>
@@ -325,22 +293,22 @@
             <div class="grid grid--kpi">
               <div class="card">
                 <p class="kpi__label">Referral rings</p>
-                <p class="kpi__value">5</p>
+                <p class="kpi__value" data-count>5</p>
                 <p class="kpi__meta">Linked accounts referring each other</p>
               </div>
               <div class="card">
                 <p class="kpi__label">Offer gaming</p>
-                <p class="kpi__value">6</p>
+                <p class="kpi__value" data-count>6</p>
                 <p class="kpi__meta">Qualifying, then undoing the activity</p>
               </div>
               <div class="card">
                 <p class="kpi__label">Multiple accounts</p>
-                <p class="kpi__value">4</p>
+                <p class="kpi__value" data-count>4</p>
                 <p class="kpi__meta">One person enrolled more than once</p>
               </div>
               <div class="card">
                 <p class="kpi__label">Getting around eligibility</p>
-                <p class="kpi__value">2</p>
+                <p class="kpi__value" data-count>2</p>
                 <p class="kpi__meta">Claiming an offer meant for someone else</p>
               </div>
             </div>
@@ -434,7 +402,7 @@
             </div>
           </section>
 
-          <section data-view="admin/approvals" hidden>
+          <section class="lively" data-view="admin/approvals" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Approvals</h1>
@@ -508,7 +476,7 @@
             </div>
           </section>
 
-          <section data-view="admin/setup" hidden>
+          <section class="lively" data-view="admin/setup" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Program setup</h1>
@@ -571,7 +539,7 @@
 
           <!-- ============================== BUSINESS / MARKETING ============================== -->
 
-          <section data-view="marketing/offers" hidden>
+          <section class="lively" data-view="marketing/offers" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Offers and promotions</h1>
@@ -579,23 +547,29 @@
               </div>
             </div>
 
-            <div class="grid grid--kpi">
-              <div class="card">
-                <p class="kpi__label">Offers running</p>
-                <p class="kpi__value">12</p>
-                <p class="kpi__meta">2 more waiting to launch</p>
+            <div class="stage on-dark">
+              <div>
+                <p class="stage__kicker">Members who activated an offer this year</p>
+                <p class="stage__figure stage__figure--long" data-count>418,000</p>
+                <h2>One in three members has taken up an offer</h2>
+                <p>34% of all members.</p>
               </div>
-              <div class="card">
-                <p class="kpi__label">Members who activated an offer</p>
-                <p class="kpi__value">418,000</p>
-                <p class="kpi__meta">34% of all members, this year</p>
-              </div>
-              <div class="card">
-                <p class="kpi__label">Activated offers completed</p>
-                <p class="kpi__value">44%</p>
-                <p class="kpi__meta">Up from 39% last year</p>
+              <div>
+                <h3>Most activated offers</h3>
+                <ul class="bars">
+                  <li class="bars__row"><span>Automatic investing starter</span><span class="num">61,500</span><div class="bar"><span style="--v: 100"></span></div></li>
+                  <li class="bars__row"><span>Consolidation bonus</span><span class="num">38,200</span><div class="bar"><span style="--v: 62"></span></div></li>
+                  <li class="bars__row"><span>Advisor check-in challenge</span><span class="num">24,900</span><div class="bar"><span style="--v: 40"></span></div></li>
+                  <li class="bars__row"><span>Refer a friend</span><span class="num">19,300</span><div class="bar"><span style="--v: 31"></span></div></li>
+                </ul>
               </div>
             </div>
+
+            <dl class="boldtiles">
+              <div class="boldtile"><dt>Offers running</dt><dd><b data-count>12</b>14 offers in all</dd></div>
+              <div class="boldtile boldtile--lime"><dt>Activated offers completed</dt><dd><b data-count>44%</b>Up from 39% last year</dd></div>
+              <div class="boldtile boldtile--gold"><dt>Waiting to launch</dt><dd><b data-count>2</b>One awaiting approval, one draft</dd></div>
+            </dl>
 
             <div class="grid grid--main">
               <div class="card">
@@ -704,7 +678,7 @@
             </div>
           </section>
 
-          <section data-view="marketing/journeys" hidden>
+          <section class="lively" data-view="marketing/journeys" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Campaigns and journeys</h1>
@@ -783,7 +757,7 @@
             </div>
           </section>
 
-          <section data-view="marketing/audiences" hidden>
+          <section class="lively" data-view="marketing/audiences" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Audiences</h1>
@@ -839,7 +813,7 @@
             </div>
           </section>
 
-          <section data-view="marketing/challenges" hidden>
+          <section class="lively" data-view="marketing/challenges" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Challenges and badges</h1>
@@ -882,12 +856,12 @@
 
             <div class="card">
               <div class="card__head"><h2>Badges</h2><p class="note">Members who hold each one</p></div>
-              <ul class="badges">
-                <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span><b>Foundation</b><span class="num">96,000</span></li>
-                <li><span class="badge badge--evergreen"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span><b>Planner</b><span class="num">8,960</span></li>
-                <li><span class="badge badge--marine"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span><b>Scholar</b><span class="num">6,900</span></li>
-                <li><span class="badge badge--gold"><svg class="icon" aria-hidden="true"><use href="#i-merge" /></svg></span><b>Consolidator</b><span class="num">15,660</span></li>
-                <li><span class="badge badge--lime"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg></span><b>Connector</b><span class="num">4,250</span></li>
+              <ul class="medals">
+                <li><span class="medal__disc medal__disc--earned"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span><b>Foundation</b><span class="num">96,000</span></li>
+                <li><span class="medal__disc medal__disc--earned"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span><b>Planner</b><span class="num">8,960</span></li>
+                <li><span class="medal__disc medal__disc--earned"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span><b>Scholar</b><span class="num">6,900</span></li>
+                <li><span class="medal__disc medal__disc--earned"><svg class="icon" aria-hidden="true"><use href="#i-merge" /></svg></span><b>Consolidator</b><span class="num">15,660</span></li>
+                <li><span class="medal__disc medal__disc--earned"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg></span><b>Connector</b><span class="num">4,250</span></li>
               </ul>
             </div>
           </section>
@@ -971,7 +945,7 @@
             </div>
           </section>
 
-          <section data-view="executive/customers" hidden>
+          <section class="lively" data-view="executive/customers" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Customer insights</h1>
@@ -1036,7 +1010,7 @@
             </div>
           </section>
 
-          <section data-view="executive/offers" hidden>
+          <section class="lively" data-view="executive/offers" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Offer performance</h1>
@@ -1047,22 +1021,22 @@
             <div class="grid grid--kpi">
               <div class="card">
                 <p class="kpi__label">Rewards issued</p>
-                <p class="kpi__value">64,540</p>
+                <p class="kpi__value" data-count>64,540</p>
                 <p class="kpi__meta">This quarter, top four offers</p>
               </div>
               <div class="card">
                 <p class="kpi__label">Assets linked to offers</p>
-                <p class="kpi__value">$1.9B</p>
+                <p class="kpi__value" data-count>$1.9B</p>
                 <p class="kpi__meta">Moved in by members who finished an offer</p>
               </div>
               <div class="card">
                 <p class="kpi__label">Rewards needing a manual fix</p>
-                <p class="kpi__value">1.4%</p>
+                <p class="kpi__value" data-count>1.4%</p>
                 <p class="kpi__meta">Down from 2.1% last quarter</p>
               </div>
               <div class="card">
                 <p class="kpi__label">Points not yet used</p>
-                <p class="kpi__value">144M</p>
+                <p class="kpi__value" data-count>144M</p>
                 <p class="kpi__meta">Issued since July, less points used</p>
               </div>
             </div>
@@ -1263,7 +1237,7 @@
             </div>
           </section>
 
-          <section data-view="customer/mobile" hidden>
+          <section class="lively" data-view="customer/mobile" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Rewards in the app</h1>
@@ -1279,58 +1253,61 @@
                 </div>
 
                 <div class="phone__screen" role="region" aria-label="App screen" tabindex="0">
-                  <div class="status on-dark">
-                    <div>
-                      <p class="status__tier">Premier member</p>
-                      <p class="status__points">48,250</p>
-                      <p>points earned in the last 12 months</p>
+                  <div class="level on-dark">
+                    <div class="level__dial" data-dial data-value="48250" data-max="60000" data-label="48,250 of the 60,000 points needed for Signature">
+                      <p class="level__center"><b data-count>48,250</b><span>points</span></p>
                     </div>
                     <div>
-                      <p class="status__next">11,750 points to Signature</p>
-                      <ol class="climb" aria-label="Your progress through the tiers">
-                        <li><div class="climb__seg"><span style="--v: 100"></span></div>Core</li>
-                        <li><div class="climb__seg"><span style="--v: 100"></span></div>Plus</li>
-                        <li><div class="climb__seg"><span style="--v: 61"></span></div><strong>Premier</strong></li>
-                        <li><div class="climb__seg"><span style="--v: 0"></span></div>Signature</li>
-                      </ol>
+                      <p class="level__tier">Premier member</p>
+                      <p class="level__next"><strong>11,750 points</strong> to Signature</p>
                     </div>
                   </div>
 
                   <section aria-labelledby="app-challenges">
                     <h2 id="app-challenges">Your challenges</h2>
-                    <ul class="offers">
-                      <li class="offer">
-                        <h3>Meet with your advisor twice</h3>
-                        <div>
-                          <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
-                          <p class="note" style="margin-top: 6px">1 of 2 meetings done. Ends December 31.</p>
+                    <ul class="quests">
+                      <li class="quest">
+                        <div class="quest__body">
+                          <h3>Meet with your advisor twice</h3>
+                          <div>
+                            <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
+                            <p class="note" style="margin-top: 6px">1 of 2 meetings done. Ends December 31.</p>
+                          </div>
+                          <button class="btn btn--primary" type="button" data-demo="Meeting request started.">Book a meeting</button>
                         </div>
-                        <button class="btn btn--primary" type="button" data-demo="Meeting request started.">Book a meeting</button>
+                        <span class="medal__disc medal__disc--small" role="img" aria-label="Planner badge, not yet earned"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
                       </li>
-                      <li class="offer">
-                        <h3>Learning streak</h3>
-                        <div>
-                          <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-                          <p class="note" style="margin-top: 6px">2 of 4 months in a row.</p>
+                      <li class="quest">
+                        <div class="quest__body">
+                          <h3>Learning streak</h3>
+                          <div>
+                            <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                            <p class="note" style="margin-top: 6px">2 of 4 months in a row.</p>
+                          </div>
+                          <button class="btn btn--secondary" type="button" data-demo="December events opened.">See December events</button>
                         </div>
-                        <button class="btn btn--secondary" type="button" data-demo="December events opened.">See December events</button>
+                        <span class="medal__disc medal__disc--small" role="img" aria-label="Scholar badge, not yet earned"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span>
                       </li>
                     </ul>
                   </section>
 
                   <section aria-labelledby="app-offers">
                     <h2 id="app-offers">Offers for you</h2>
-                    <ul class="offers">
-                      <li class="offer">
-                        <h3>Bring an outside account to Fidelity</h3>
-                        <p class="offer__reward">Earn 15,000 points</p>
-                        <p>Move an account from another firm by January 31.</p>
-                        <button class="btn btn--primary" type="button" data-demo="Offer activated.">Activate offer</button>
+                    <ul class="prizes">
+                      <li class="prize prize--gold">
+                        <p class="prize__reward"><b>15,000</b>points</p>
+                        <div class="prize__body">
+                          <h3>Bring an outside account to Fidelity</h3>
+                          <p>Move an account from another firm by January 31.</p>
+                          <button class="btn btn--primary" type="button" data-demo="Offer activated.">Activate offer</button>
+                        </div>
                       </li>
-                      <li class="offer">
-                        <h3>Refer a friend</h3>
-                        <p class="offer__reward">Earn 10,000 points for each friend</p>
-                        <button class="btn btn--secondary" type="button" data-demo="Referral link copied.">Copy your link</button>
+                      <li class="prize prize--aqua">
+                        <p class="prize__reward"><b>10,000</b>points for each friend</p>
+                        <div class="prize__body">
+                          <h3>Refer a friend</h3>
+                          <button class="btn btn--secondary" type="button" data-demo="Referral link copied.">Copy your link</button>
+                        </div>
                       </li>
                     </ul>
                   </section>
