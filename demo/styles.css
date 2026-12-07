@@ -329,8 +329,7 @@ h1:focus {
 .grid + .grid,
 .grid + .card,
 .card + .grid,
-[data-view] > .card + .card,
-.hero + .grid {
+[data-view] > .card + .card {
   margin-top: 16px;
 }
 
@@ -542,7 +541,8 @@ h1:focus {
   font-size: 0.8125rem;
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn[aria-disabled="true"] {
   border-color: var(--charcoal);
   border-style: dashed;
   background: var(--sand);
@@ -1113,47 +1113,6 @@ h1:focus {
 }
 
 /* ---------- Executive ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 32px;
-  padding: 32px;
-  border-radius: var(--r-xl);
-  background: var(--evergreen);
-  color: var(--white);
-}
-
-.hero h2 {
-  font-size: 1.375rem;
-}
-
-.hero .note {
-  color: var(--mist);
-}
-
-.hero__stats {
-  display: grid;
-  align-content: space-between;
-  gap: 20px;
-}
-
-.hero__stats dt {
-  color: var(--lime);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.hero__stats dd {
-  font-size: 0.8125rem;
-}
-
-.hero__stats b {
-  display: block;
-  font: 600 2.5rem/1.1 var(--font-display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
 .chart svg {
   display: block;
   width: 100%;
@@ -1256,11 +1215,6 @@ h1:focus {
 
 .cx h3 {
   font-size: 1.0625rem;
-}
-
-.cx__hello {
-  font-size: 2.25rem;
-  letter-spacing: -0.02em;
 }
 
 .status {
@@ -1446,6 +1400,509 @@ h1:focus {
   display: none;
 }
 
+/* ---------- Bolder building blocks (second pass) ---------- */
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Executive stage: one oversized figure beside the chart that explains it. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 40px;
+  align-items: end;
+  padding: 40px 40px 96px; /* The extra space at the bottom is where the tiles overlap. */
+  border-radius: var(--r-xl);
+  background: var(--evergreen);
+  color: var(--white);
+}
+
+.stage__kicker {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.stage__figure {
+  margin: 8px 0 20px;
+  color: var(--lime);
+  font: 700 clamp(5.5rem, 11vw, 9.5rem) / 0.9 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+
+.stage h2 {
+  margin-bottom: 8px;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.stage .note {
+  color: var(--mist);
+}
+
+/* Solid colour tiles that sit half over the stage. */
+.boldtiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: -64px 24px 16px;
+}
+
+.boldtile {
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--green);
+  color: var(--white);
+}
+
+.boldtile--lime {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.boldtile--aqua {
+  background: var(--aqua);
+  color: var(--black);
+}
+
+.boldtile dt {
+  font-weight: 600;
+}
+
+.boldtile dd {
+  font-size: 0.875rem;
+}
+
+.boldtile b {
+  display: block;
+  margin: 4px 0;
+  font: 700 3rem / 1.05 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Customer: tier status with a segmented dial. */
+.level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 36px 40px;
+  border-radius: var(--r-xl);
+  background: var(--evergreen);
+  color: var(--white);
+}
+
+.level__dial {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.level__dial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ring__seg {
+  fill: var(--green);
+}
+
+.ring__seg--on {
+  fill: var(--lime);
+}
+
+.level__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.level__center b {
+  font: 700 3.25rem / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.level__center > span {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+.level__tier {
+  color: var(--lime);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.level h2 {
+  margin: 4px 0 12px;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.level__next {
+  font-size: 1.25rem;
+}
+
+.level__ladder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 16px;
+  list-style: none;
+}
+
+.level__ladder li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.level__ladder .is-done {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.level__ladder .is-current {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--black);
+}
+
+.level__ladder .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Customer: offers shown as prizes, with the reward as the loudest thing on the card. */
+.prizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.prize {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--mist);
+}
+
+.prize__reward {
+  padding: 20px 20px 16px;
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.prize--gold .prize__reward {
+  background: var(--gold);
+}
+
+.prize--aqua .prize__reward {
+  background: var(--aqua);
+}
+
+.prize__reward b {
+  display: block;
+  font: 700 3rem / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.prize__body {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 16px 20px 20px;
+}
+
+.prize__body .btn,
+.prize__body .chip {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+/* Customer: challenges beside the daily spin. */
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.quests {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+}
+
+.quest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--mist);
+}
+
+.quest__body {
+  display: grid;
+  gap: 10px;
+}
+
+.quest__body .btn,
+.quest__body .chip {
+  justify-self: start;
+}
+
+.quest .steps > i {
+  height: 14px;
+}
+
+/* Badges as medals. Earned ones are solid; the rest are outlines waiting to be filled. */
+.medal__disc {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 3px dashed var(--charcoal);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--charcoal);
+}
+
+.medal__disc .icon {
+  width: 40px;
+  height: 40px;
+}
+
+.medal__disc--earned {
+  border: 6px solid var(--lime);
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--evergreen); /* A solid outer ring, not a shadow. */
+  color: var(--white);
+}
+
+.medal__disc--small {
+  width: 72px;
+  height: 72px;
+}
+
+.medal__disc--small .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.medals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  justify-items: center;
+  list-style: none;
+  text-align: center;
+}
+
+.medals li {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font-size: 0.875rem;
+}
+
+.medals b {
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+/* Daily spin. */
+.spin {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--sand);
+  text-align: center;
+}
+
+.spin h2 {
+  margin-bottom: 0;
+}
+
+.wheel {
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+  margin-top: 14px; /* Room for the pointer. */
+}
+
+.wheel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--evergreen); /* A solid rim, not a shadow. */
+  transition: transform 4s cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+
+/* The pointer that marks the winning slice. */
+.wheel::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border: 12px solid transparent;
+  border-top: 22px solid var(--black);
+  border-bottom: 0;
+  translate: -50% 0;
+}
+
+.spin__result {
+  min-height: 1.5em;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti 1.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* ---------- Motion ----------
+   Plays once each time a view is shown. Only transform and opacity are animated.
+   Every rule states the finished look and animates "from" a start state, so with
+   animation switched off (reduced motion) the page simply appears finished. */
+.lively .chart {
+  position: relative;
+}
+
+/* The chart is uncovered from left to right. The cover is the colour of the panel behind it. */
+.lively .chart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: uncover 1.2s 0.25s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.lively .stage .chart::after {
+  background: var(--evergreen);
+}
+
+.lively .boldtile {
+  animation: rise 0.5s 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.lively .boldtile:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.lively .boldtile:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.lively .bar > span,
+.lively .mix {
+  transform-origin: left;
+  animation: grow 0.8s 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.lively .bars__row:nth-child(2) .bar > span {
+  animation-delay: 0.5s;
+}
+
+.lively .bars__row:nth-child(3) .bar > span {
+  animation-delay: 0.6s;
+}
+
+.lively .bars__row:nth-child(4) .bar > span {
+  animation-delay: 0.7s;
+}
+
+/* Each lit segment of the dial has its own delay, set where the dial is drawn. */
+.lively .ring__seg--on {
+  animation: light 0.3s backwards;
+}
+
+@keyframes uncover {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes confetti {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+  }
+}
+
 /* ---------- Responsive ---------- */
 /* The list-and-detail layout needs room for its table, so it stacks first. */
 @media (max-width: 1340px) {
@@ -1456,7 +1913,8 @@ h1:focus {
 
 @media (max-width: 1180px) {
   .grid--3,
-  .hero,
+  .stage,
+  .play,
   .phone-stage {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1465,8 +1923,7 @@ h1:focus {
     grid-auto-flow: row;
   }
 
-  .grid--kpi,
-  .hero__stats {
+  .grid--kpi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1519,8 +1976,7 @@ h1:focus {
     height: auto !important;
   }
 
-  .view__head h1,
-  .cx__hello {
+  .view__head h1 {
     font-size: 1.625rem;
   }
 
@@ -1532,12 +1988,27 @@ h1:focus {
     padding-inline: 16px;
   }
 
-  .hero {
-    padding: 20px;
+  .stage {
+    padding: 24px 20px 88px;
   }
 
-  .hero__stats {
+  .boldtiles {
     grid-template-columns: minmax(0, 1fr);
+    margin-inline: 12px;
+  }
+
+  .level {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 24px 20px;
+  }
+
+  .level h2 {
+    font-size: 1.75rem;
+  }
+
+  .medals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .btn,
@@ -1548,6 +2019,7 @@ h1:focus {
 
 @media (prefers-reduced-motion: reduce) {
   * {
+    animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }

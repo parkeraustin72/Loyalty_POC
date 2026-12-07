@@ -2,16 +2,21 @@
 /*
  * Fidelity Loyalty 2.0 demo: behaviour.
  *
- * The page content is static HTML. This file only does four things:
+ * The page content is static HTML. This file only does six things:
  *   1. Switches between role views and their pages, driven by the URL hash (so every view has a link).
  *   2. Draws the line and bar charts from the JSON embedded next to each chart.
  *   3. Shows a "demo only" message when an action button is pressed. Nothing is saved anywhere.
  *   4. Validates the demo forms inline.
+ *   5. Counts the headline figures up when a view opens, and draws the points dial.
+ *   6. Runs the daily spin on the customer page.
+ *
+ * All motion is skipped when the visitor has asked their system for reduced motion.
  */
 'use strict';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SITE_TITLE = 'Fidelity Loyalty 2.0 demo';
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- 1. Views ---------- */
 
@@ -62,6 +67,9 @@ function showView(moveFocus) {
   }
 
   const active = views.find((view) => !view.hidden);
+  if (active) {
+    runCounts(active);
+  }
   const heading = active ? active.querySelector('h1') : null;
   if (heading) {
     document.title = `${heading.textContent} | ${SITE_TITLE}`;
@@ -361,8 +369,215 @@ for (const form of /** @type {NodeListOf<HTMLFormElement>} */ (document.querySel
   });
 }
 
+/* ---------- 5. Headline figures and the points dial ---------- */
+
+/**
+ * Prepare every figure marked data-count. The real value stays in the page for screen readers,
+ * and a second copy, hidden from them, is the one that counts up.
+ */
+function setUpCounts() {
+  for (const figure of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-count]'))) {
+    const text = (figure.textContent || '').trim();
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = text;
+    const shown = document.createElement('span');
+    shown.setAttribute('aria-hidden', 'true');
+    shown.textContent = text;
+    figure.replaceChildren(spoken, shown);
+    figure.dataset.count = text;
+  }
+}
+
+/**
+ * Count the figures in one view up from zero to their value.
+ * Works for values such as "58%", "1.24M", "$3.1B" and "48,250".
+ * @param {HTMLElement} view
+ */
+function runCounts(view) {
+  if (reducedMotion.matches) {
+    return;
+  }
+  for (const figure of /** @type {NodeListOf<HTMLElement>} */ (view.querySelectorAll('[data-count]'))) {
+    const text = figure.dataset.count || '';
+    const shown = figure.lastElementChild;
+    const parts = text.match(/^(\D*)([\d,]*\.?\d+)(.*)$/);
+    if (!shown || !parts) {
+      continue;
+    }
+    const [, before, number, after] = parts;
+    const target = Number(number.replace(/,/g, ''));
+    const decimals = (number.split('.')[1] || '').length;
+    const format = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: number.includes(','),
+    });
+    const duration = 1100;
+    const started = performance.now();
+
+    /** @param {number} now */
+    const step = (now) => {
+      const progress = Math.min(1, (now - started) / duration);
+      if (progress === 1 || view.hidden) {
+        shown.textContent = text;
+        return;
+      }
+      const eased = 1 - (1 - progress) ** 3; // Fast at first, settling at the end.
+      shown.textContent = `${before}${format.format(target * eased)}${after}`;
+      window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  }
+}
+
+/**
+ * Draw each points dial: a ring of segments, lit in proportion to data-value out of data-max.
+ * The segments light one after another when the view opens (the timing is in the stylesheet).
+ */
+function drawDials() {
+  const segments = 40;
+  for (const dial of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-dial]'))) {
+    const lit = Math.round((segments * Number(dial.dataset.value)) / Number(dial.dataset.max));
+    const root = svg('svg', { viewBox: '0 0 200 200', role: 'img', 'aria-label': dial.dataset.label || '' });
+    for (let index = 0; index < segments; index += 1) {
+      const shape = { x: 96, y: 4, width: 8, height: 24, rx: 4, transform: `rotate(${(index * 360) / segments} 100 100)` };
+      root.append(svg('rect', { ...shape, class: 'ring__seg' }));
+      if (index < lit) {
+        root.append(svg('rect', { ...shape, class: 'ring__seg ring__seg--on', style: `animation-delay:${200 + index * 25}ms` }));
+      }
+    }
+    dial.prepend(root);
+  }
+}
+
+/* ---------- 6. Daily spin ---------- */
+
+/**
+ * @typedef {Object} Slice
+ * @property {string} label Points written on the slice.
+ * @property {string} color Name of a brand colour token for the slice.
+ * @property {string} ink   Name of a brand colour token for the label, chosen to contrast with the slice.
+ */
+
+/**
+ * Draw the prize wheel from the slices listed in data-wheel. Slice 0 is centred at the top.
+ * @param {HTMLElement} wheel
+ * @returns {{ disc: SVGElement, slices: Slice[] }}
+ */
+function drawWheel(wheel) {
+  /** @type {Slice[]} */
+  const slices = JSON.parse(wheel.dataset.wheel || '[]');
+  const centre = 120;
+  const radius = 118;
+  const sweep = 360 / slices.length;
+  /**
+   * A point on the wheel, measured clockwise from the top.
+   * @param {number} degrees
+   * @param {number} distance
+   */
+  const point = (degrees, distance) => {
+    const radians = ((degrees - 90) * Math.PI) / 180;
+    return [centre + distance * Math.cos(radians), centre + distance * Math.sin(radians)].map((n) => n.toFixed(2));
+  };
+
+  // The wheel is decoration: the text beside it says what can be won, and the result is written out.
+  const disc = svg('svg', { viewBox: '0 0 240 240', 'aria-hidden': 'true' });
+  slices.forEach((slice, index) => {
+    const [x0, y0] = point(index * sweep - sweep / 2, radius);
+    const [x1, y1] = point(index * sweep + sweep / 2, radius);
+    const [textX, textY] = point(index * sweep, radius * 0.68);
+    disc.append(
+      svg('path', {
+        d: `M${centre} ${centre} L${x0} ${y0} A${radius} ${radius} 0 0 1 ${x1} ${y1} Z`,
+        style: `fill:var(--${slice.color});stroke:var(--white);stroke-width:2`,
+      }),
+      svg(
+        'text',
+        {
+          x: textX,
+          y: textY,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          'font-size': 19,
+          'font-weight': 700,
+          transform: `rotate(${index * sweep} ${textX} ${textY})`,
+          style: `fill:var(--${slice.ink})`,
+        },
+        slice.label,
+      ),
+    );
+  });
+  disc.append(svg('circle', { cx: centre, cy: centre, r: 16, style: 'fill:var(--white)' }));
+  wheel.append(disc);
+  return { disc, slices };
+}
+
+/**
+ * Throw a short burst of confetti over an element, in brand colours.
+ * @param {HTMLElement} host An element with position: relative.
+ */
+function celebrate(host) {
+  if (reducedMotion.matches) {
+    return;
+  }
+  const colors = ['lime', 'gold', 'aqua', 'green', 'evergreen'];
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 40; index += 1) {
+    const piece = document.createElement('i');
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 80 + Math.random() * 180;
+    piece.style.setProperty('--dx', `${Math.round(Math.cos(angle) * distance)}px`);
+    piece.style.setProperty('--dy', `${Math.round(Math.sin(angle) * distance + 60)}px`); // Drifts down as it flies.
+    piece.style.setProperty('--turn', `${Math.round(Math.random() * 720 - 360)}deg`);
+    piece.style.background = `var(--${colors[index % colors.length]})`;
+    layer.append(piece);
+  }
+  host.append(layer);
+  window.setTimeout(() => layer.remove(), 1700);
+}
+
+/** Wire up the daily spin. The winning slice is fixed (data-win), so the demo always ends the same way. */
+function setUpSpin() {
+  const card = /** @type {HTMLElement | null} */ (document.querySelector('[data-spin]'));
+  if (!card) {
+    return;
+  }
+  const wheel = /** @type {HTMLElement} */ (card.querySelector('[data-wheel]'));
+  const button = /** @type {HTMLButtonElement} */ (card.querySelector('button'));
+  const result = /** @type {HTMLElement} */ (card.querySelector('.spin__result'));
+  const { disc, slices } = drawWheel(wheel);
+  const winner = Number(wheel.dataset.win);
+
+  button.addEventListener('click', () => {
+    // aria-disabled, not disabled, so the button keeps keyboard focus after the spin.
+    if (button.getAttribute('aria-disabled') === 'true') {
+      return;
+    }
+    button.setAttribute('aria-disabled', 'true');
+    const finish = () => {
+      result.textContent = `You won ${slices[winner].label} points.`;
+      button.textContent = 'Come back tomorrow';
+      celebrate(card);
+      announce(`${slices[winner].label} points won on the daily spin.`);
+    };
+    // Five full turns, then stop with the winning slice under the pointer.
+    disc.style.transform = `rotate(${360 * 5 - winner * (360 / slices.length)}deg)`;
+    if (reducedMotion.matches) {
+      finish();
+    } else {
+      disc.addEventListener('transitionend', finish, { once: true });
+    }
+  });
+}
+
 /* ---------- Start ---------- */
 
+setUpCounts();
+drawDials();
+setUpSpin();
 drawCharts();
 showView(false);
 window.addEventListener('hashchange', () => showView(true));

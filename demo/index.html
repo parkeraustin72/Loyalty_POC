@@ -894,7 +894,7 @@
 
           <!-- ============================== EXECUTIVE ============================== -->
 
-          <section data-view="executive/summary" hidden>
+          <section class="lively" data-view="executive/summary" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Loyalty at a glance</h1>
@@ -902,7 +902,13 @@
               </div>
             </div>
 
-            <div class="hero on-dark">
+            <div class="stage on-dark">
+              <div>
+                <p class="stage__kicker">Members active in December</p>
+                <p class="stage__figure" data-count>58%</p>
+                <h2>More members are taking part every month</h2>
+                <p>Up from 41% in January, and above the 50% target since July.</p>
+              </div>
               <figure class="chart" data-chart="line">
                 <script type="application/json">
                   {
@@ -919,17 +925,15 @@
                     "theme": "dark"
                   }
                 </script>
-                <figcaption>
-                  <h2>More members are taking part every month</h2>
-                  <p class="note">Share of enrolled members who did at least one loyalty activity in the month</p>
-                </figcaption>
+                <figcaption class="note">Share of enrolled members who did at least one loyalty activity in the month</figcaption>
               </figure>
-              <dl class="hero__stats">
-                <div><dt>Enrolled members</dt><dd><b>1.24M</b>86,000 joined this quarter</dd></div>
-                <div><dt>Still with Fidelity after a year</dt><dd><b>96.1%</b>4.2 points above customers who are not enrolled</dd></div>
-                <div><dt>New assets from members</dt><dd><b>$3.1B</b>Net, this quarter</dd></div>
-              </dl>
             </div>
+
+            <dl class="boldtiles">
+              <div class="boldtile"><dt>Enrolled members</dt><dd><b data-count>1.24M</b>86,000 joined this quarter</dd></div>
+              <div class="boldtile boldtile--lime"><dt>Still with Fidelity after a year</dt><dd><b data-count>96.1%</b>4.2 points above customers who are not enrolled</dd></div>
+              <div class="boldtile boldtile--aqua"><dt>New assets from members</dt><dd><b data-count>$3.1B</b>Net, this quarter</dd></div>
+            </dl>
 
             <div class="grid grid--3">
               <div class="card">
@@ -1112,7 +1116,7 @@
 
           <!-- ============================== CUSTOMER ============================== -->
 
-          <section data-view="customer/web" hidden>
+          <section class="lively" data-view="customer/web" hidden>
             <div class="view__head">
               <div>
                 <h1 tabindex="-1">Rewards on the web</h1>
@@ -1130,82 +1134,102 @@
               </div>
 
               <div class="cx">
-                <h2 class="cx__hello" style="margin-bottom: -16px">Welcome back, Jordan</h2>
-
-                <div class="status on-dark">
-                  <div>
-                    <p class="status__tier">Premier member</p>
-                    <p class="status__points">48,250</p>
-                    <p>points earned in the last 12 months</p>
+                <div class="level on-dark">
+                  <div class="level__dial" data-dial data-value="48250" data-max="60000" data-label="48,250 of the 60,000 points needed for Signature">
+                    <p class="level__center"><b data-count>48,250</b><span>points</span></p>
                   </div>
                   <div>
-                    <p class="status__next">11,750 points to Signature</p>
-                    <ol class="climb" aria-label="Your progress through the tiers">
-                      <li><div class="climb__seg"><span style="--v: 100"></span></div>Core</li>
-                      <li><div class="climb__seg"><span style="--v: 100"></span></div>Plus</li>
-                      <li><div class="climb__seg"><span style="--v: 61"></span></div><strong>Premier, you are here</strong></li>
-                      <li><div class="climb__seg"><span style="--v: 0"></span></div>Signature at 60,000</li>
+                    <p class="level__tier">Premier member</p>
+                    <h2>Welcome back, Jordan</h2>
+                    <p class="level__next"><strong>11,750 points</strong> to Signature</p>
+                    <ol class="level__ladder" aria-label="Tiers">
+                      <li class="is-done"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Core<span class="visually-hidden"> (reached)</span></li>
+                      <li class="is-done"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Plus<span class="visually-hidden"> (reached)</span></li>
+                      <li class="is-current">Premier<span class="visually-hidden"> (your tier)</span></li>
+                      <li>Signature at 60,000</li>
                     </ol>
-                    <p style="margin-top: 12px">Premier is yours through October 2027.</p>
+                    <p>Points earned in the last 12 months. Premier is yours through October 2027.</p>
                   </div>
                 </div>
 
                 <section aria-labelledby="cx-offers">
                   <h2 id="cx-offers">Offers for you</h2>
-                  <ul class="offers">
-                    <li class="offer">
-                      <h3>Bring an outside account to Fidelity</h3>
-                      <p class="offer__reward">Earn 15,000 points</p>
-                      <p>Move an account from another firm by January 31. This one offer would take you to Signature.</p>
-                      <button class="btn btn--primary" type="button" data-demo="Offer activated.">Activate offer</button>
-                    </li>
-                    <li class="offer">
-                      <h3>Meet with your advisor twice this year</h3>
-                      <p class="offer__reward">Earn 5,000 points and the Planner badge</p>
-                      <div>
-                        <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
-                        <p class="note" style="margin-top: 6px">1 of 2 meetings done. Ends December 31.</p>
+                  <ul class="prizes">
+                    <li class="prize prize--gold">
+                      <p class="prize__reward"><b>15,000</b>points</p>
+                      <div class="prize__body">
+                        <h3>Bring an outside account to Fidelity</h3>
+                        <p>Move an account from another firm by January 31. This one offer would take you to Signature.</p>
+                        <button class="btn btn--primary" type="button" data-demo="Offer activated.">Activate offer</button>
                       </div>
-                      <span class="chip chip--good">Activated</span>
                     </li>
-                    <li class="offer">
-                      <h3>Refer a friend</h3>
-                      <p class="offer__reward">Earn 10,000 points for each friend</p>
-                      <p>When a friend opens and funds an account, you both earn. Up to 5 friends a year.</p>
-                      <button class="btn btn--secondary" type="button" data-demo="Referral link copied.">Copy your link</button>
+                    <li class="prize">
+                      <p class="prize__reward"><b>5,000</b>points and the Planner badge</p>
+                      <div class="prize__body">
+                        <h3>Meet with your advisor twice this year</h3>
+                        <div>
+                          <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
+                          <p class="note" style="margin-top: 6px">1 of 2 meetings done. Ends December 31.</p>
+                        </div>
+                        <span class="chip chip--good">Activated</span>
+                      </div>
+                    </li>
+                    <li class="prize prize--aqua">
+                      <p class="prize__reward"><b>10,000</b>points for each friend</p>
+                      <div class="prize__body">
+                        <h3>Refer a friend</h3>
+                        <p>When a friend opens and funds an account, you both earn. Up to 5 friends a year.</p>
+                        <button class="btn btn--secondary" type="button" data-demo="Referral link copied.">Copy your link</button>
+                      </div>
                     </li>
                   </ul>
                 </section>
 
-                <section aria-labelledby="cx-challenges">
-                  <h2 id="cx-challenges">Your challenges</h2>
-                  <ul class="offers">
-                    <li class="offer">
-                      <h3>Get set up</h3>
-                      <div>
-                        <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-                        <p class="note" style="margin-top: 6px">3 of 3 steps done. You earned 5,000 points and the Foundation badge.</p>
-                      </div>
-                      <span class="chip chip--good">Completed</span>
-                    </li>
-                    <li class="offer">
-                      <h3>Learning streak</h3>
-                      <div>
-                        <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-                        <p class="note" style="margin-top: 6px">2 of 4 months in a row. Join one event in December to keep it going.</p>
-                      </div>
-                      <button class="btn btn--secondary" type="button" data-demo="December events opened.">See December events</button>
-                    </li>
-                  </ul>
-                </section>
+                <div class="play">
+                  <section aria-labelledby="cx-challenges">
+                    <h2 id="cx-challenges">Your challenges</h2>
+                    <ul class="quests">
+                      <li class="quest">
+                        <div class="quest__body">
+                          <h3>Learning streak</h3>
+                          <div>
+                            <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                            <p class="note" style="margin-top: 6px">2 of 4 months in a row. Join one event in December to keep it going.</p>
+                          </div>
+                          <button class="btn btn--secondary" type="button" data-demo="December events opened.">See December events</button>
+                        </div>
+                        <span class="medal__disc medal__disc--small" role="img" aria-label="Scholar badge, not yet earned"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span>
+                      </li>
+                      <li class="quest">
+                        <div class="quest__body">
+                          <h3>Get set up</h3>
+                          <div>
+                            <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                            <p class="note" style="margin-top: 6px">3 of 3 steps done. You earned 5,000 points and the Foundation badge.</p>
+                          </div>
+                          <span class="chip chip--good">Completed</span>
+                        </div>
+                        <span class="medal__disc medal__disc--small medal__disc--earned" role="img" aria-label="Foundation badge, earned"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span>
+                      </li>
+                    </ul>
+                  </section>
+
+                  <section class="spin" aria-labelledby="cx-spin" data-spin>
+                    <h2 id="cx-spin">Today&rsquo;s spin</h2>
+                    <p>One spin a day. Every spin wins between 100 and 1,000 points.</p>
+                    <div class="wheel" data-win="3" data-wheel='[{"label":"100","color":"green","ink":"white"},{"label":"250","color":"lime","ink":"black"},{"label":"100","color":"evergreen","ink":"white"},{"label":"500","color":"gold","ink":"black"},{"label":"100","color":"green","ink":"white"},{"label":"250","color":"aqua","ink":"black"},{"label":"100","color":"evergreen","ink":"white"},{"label":"1,000","color":"white","ink":"black"}]'></div>
+                    <button class="btn btn--primary" type="button">Spin the wheel</button>
+                    <p class="spin__result"></p>
+                  </section>
+                </div>
 
                 <section aria-labelledby="cx-badges">
                   <h2 id="cx-badges">Your badges</h2>
-                  <ul class="badges">
-                    <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span><b>Foundation</b>Earned in March</li>
-                    <li><span class="badge badge--locked"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span><b>Planner</b>1 meeting to go</li>
-                    <li><span class="badge badge--locked"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span><b>Scholar</b>2 months to go</li>
-                    <li><span class="badge badge--locked"><svg class="icon" aria-hidden="true"><use href="#i-merge" /></svg></span><b>Consolidator</b>Not started</li>
+                  <ul class="medals">
+                    <li><span class="medal__disc medal__disc--earned"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span><b>Foundation</b>Earned in March</li>
+                    <li><span class="medal__disc"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span><b>Planner</b>1 meeting to go</li>
+                    <li><span class="medal__disc"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span><b>Scholar</b>2 months to go</li>
+                    <li><span class="medal__disc"><svg class="icon" aria-hidden="true"><use href="#i-merge" /></svg></span><b>Consolidator</b>Not started</li>
                   </ul>
                 </section>
 
