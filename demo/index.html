@@ -28,11 +28,12 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></symbol>
       <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6" /></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" /></symbol>
       <symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 4v4c0 4 7 3 7 8v4M19 4v4c0 4-7 3-7 8" /></symbol>
     </svg>
 
     <div class="app">
-      <aside class="side on-dark">
+      <aside class="side">
         <p class="brand" translate="no">
           <span class="brand__name">Fidelity</span>
           <span class="brand__product">Loyalty 2.0</span>
@@ -45,17 +46,20 @@
             <li><a href="#/admin/fraud"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>Fraud and abuse</a></li>
             <li><a href="#/admin/approvals"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Approvals</a></li>
             <li><a href="#/admin/setup"><svg class="icon" aria-hidden="true"><use href="#i-sliders" /></svg>Program setup</a></li>
+            <li class="nav__ask"><a href="#/admin/iq"><svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>Loyalty IQ<span class="chip chip--plain">AI</span></a></li>
           </ul>
           <ul class="nav__list" data-role="marketing" hidden>
             <li><a href="#/marketing/offers"><svg class="icon" aria-hidden="true"><use href="#i-tag" /></svg>Offers and promotions</a></li>
             <li><a href="#/marketing/journeys"><svg class="icon" aria-hidden="true"><use href="#i-flow" /></svg>Campaigns and journeys</a></li>
             <li><a href="#/marketing/audiences"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>Audiences</a></li>
             <li><a href="#/marketing/challenges"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg>Challenges and badges</a></li>
+            <li class="nav__ask"><a href="#/marketing/iq"><svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>Loyalty IQ<span class="chip chip--plain">AI</span></a></li>
           </ul>
           <ul class="nav__list" data-role="executive" hidden>
             <li><a href="#/executive/summary"><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>Loyalty at a glance</a></li>
             <li><a href="#/executive/customers"><svg class="icon" aria-hidden="true"><use href="#i-pulse" /></svg>Customer insights</a></li>
             <li><a href="#/executive/offers"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg>Offer performance</a></li>
+            <li class="nav__ask"><a href="#/executive/iq"><svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>Loyalty IQ<span class="chip chip--plain">AI</span></a></li>
           </ul>
           <ul class="nav__list" data-role="customer" hidden>
             <li><a href="#/customer/web"><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg>Rewards on the web</a></li>
@@ -64,10 +68,10 @@
         </nav>
 
         <div class="side__foot">
-          <p data-role="admin">Viewing as <strong>Sam Rivera</strong><span>Loyalty operations analyst</span></p>
-          <p data-role="marketing" hidden>Viewing as <strong>Dana Whitaker</strong><span>Loyalty marketing manager</span></p>
-          <p data-role="executive" hidden>Viewing as <strong>Alex Morgan</strong><span>Head of customer loyalty</span></p>
-          <p data-role="customer" hidden>Previewing as <strong>Jordan Ellis</strong><span>Premier member</span></p>
+          <p data-role="admin"><span class="avatar" aria-hidden="true">SR</span><span><span class="sr-only">Viewing as </span><strong>Sam Rivera</strong>Loyalty operations analyst</span></p>
+          <p data-role="marketing" hidden><span class="avatar" aria-hidden="true">DW</span><span><span class="sr-only">Viewing as </span><strong>Dana Whitaker</strong>Loyalty marketing manager</span></p>
+          <p data-role="executive" hidden><span class="avatar" aria-hidden="true">AM</span><span><span class="sr-only">Viewing as </span><strong>Alex Morgan</strong>Head of customer loyalty</span></p>
+          <p data-role="customer" hidden><span class="avatar" aria-hidden="true">JE</span><span><span class="sr-only">Previewing as </span><strong>Jordan Ellis</strong>Premier member</span></p>
         </div>
       </aside>
 
@@ -1088,6 +1092,98 @@
             </div>
           </section>
 
+          <!-- ============================== LOYALTY IQ (one page per staff view) ============================== -->
+
+          <section class="lively" data-view="admin/iq" data-iq="admin" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Loyalty IQ</h1>
+                <p class="lead">Ask a question in plain words. Loyalty IQ reads what customers are saying and shows you what it found.</p>
+              </div>
+            </div>
+
+            <div class="iq">
+              <form class="iq__ask" novalidate>
+                <label for="iq-admin-question">Your question</label>
+                <div class="iq__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+                  <input id="iq-admin-question" name="question" type="text" autocomplete="off" placeholder="What are members saying about…" />
+                  <button class="btn btn--primary" type="submit">Ask</button>
+                </div>
+                <p class="iq__status" role="status" aria-live="polite"></p>
+              </form>
+
+              <div>
+                <h2 class="iq__try">Try asking</h2>
+                <ul class="iq__chips"></ul>
+              </div>
+
+              <div class="iq__answer"></div>
+
+              <p class="note">Sample answers and comments written for this demo. No live model and no real customer feedback is connected.</p>
+            </div>
+          </section>
+
+          <section class="lively" data-view="marketing/iq" data-iq="marketing" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Loyalty IQ</h1>
+                <p class="lead">Ask a question in plain words. Loyalty IQ reads what customers are saying and shows you what it found.</p>
+              </div>
+            </div>
+
+            <div class="iq">
+              <form class="iq__ask" novalidate>
+                <label for="iq-marketing-question">Your question</label>
+                <div class="iq__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+                  <input id="iq-marketing-question" name="question" type="text" autocomplete="off" placeholder="How do members feel about…" />
+                  <button class="btn btn--primary" type="submit">Ask</button>
+                </div>
+                <p class="iq__status" role="status" aria-live="polite"></p>
+              </form>
+
+              <div>
+                <h2 class="iq__try">Try asking</h2>
+                <ul class="iq__chips"></ul>
+              </div>
+
+              <div class="iq__answer"></div>
+
+              <p class="note">Sample answers and comments written for this demo. No live model and no real customer feedback is connected.</p>
+            </div>
+          </section>
+
+          <section class="lively" data-view="executive/iq" data-iq="executive" hidden>
+            <div class="view__head">
+              <div>
+                <h1 tabindex="-1">Loyalty IQ</h1>
+                <p class="lead">Ask a question in plain words. Loyalty IQ reads what customers are saying and shows you what it found.</p>
+              </div>
+            </div>
+
+            <div class="iq">
+              <form class="iq__ask" novalidate>
+                <label for="iq-executive-question">Your question</label>
+                <div class="iq__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+                  <input id="iq-executive-question" name="question" type="text" autocomplete="off" placeholder="What is driving…" />
+                  <button class="btn btn--primary" type="submit">Ask</button>
+                </div>
+                <p class="iq__status" role="status" aria-live="polite"></p>
+              </form>
+
+              <div>
+                <h2 class="iq__try">Try asking</h2>
+                <ul class="iq__chips"></ul>
+              </div>
+
+              <div class="iq__answer"></div>
+
+              <p class="note">Sample answers and comments written for this demo. No live model and no real customer feedback is connected.</p>
+            </div>
+          </section>
+
           <!-- ============================== CUSTOMER ============================== -->
 
           <section class="lively" data-view="customer/web" hidden>
@@ -1117,9 +1213,9 @@
                     <h2>Welcome back, Jordan</h2>
                     <p class="level__next"><strong>11,750 points</strong> to Signature</p>
                     <ol class="level__ladder" aria-label="Tiers">
-                      <li class="is-done"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Core<span class="visually-hidden"> (reached)</span></li>
-                      <li class="is-done"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Plus<span class="visually-hidden"> (reached)</span></li>
-                      <li class="is-current">Premier<span class="visually-hidden"> (your tier)</span></li>
+                      <li class="is-done"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Core<span class="sr-only"> (reached)</span></li>
+                      <li class="is-done"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Plus<span class="sr-only"> (reached)</span></li>
+                      <li class="is-current">Premier<span class="sr-only"> (your tier)</span></li>
                       <li>Signature at 60,000</li>
                     </ol>
                     <p>Points earned in the last 12 months. Premier is yours through October 2027.</p>
@@ -1334,6 +1430,155 @@
         </main>
       </div>
     </div>
+
+    <!-- Layout of one Loyalty IQ answer. app.js copies it and fills in the prepared answer. -->
+    <template id="iq-answer">
+      <div class="iq__result">
+        <div class="level on-dark">
+          <div class="level__dial" data-slot="dial">
+            <p class="level__center"><b data-slot="score"></b><span>out of 100</span></p>
+          </div>
+          <div>
+            <p class="level__tier" data-slot="verdict"></p>
+            <h2 tabindex="-1" data-slot="question"></h2>
+            <p class="iq__summary" data-slot="summary"></p>
+            <p class="iq__basis" data-slot="basis"></p>
+          </div>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><h3>How the comments split</h3></div>
+            <ul class="iq__split">
+              <li><b data-slot="positive"></b><span><span class="swatch tone--positive"></span>Positive</span></li>
+              <li><b data-slot="neutral"></b><span><span class="swatch tone--neutral"></span>Neutral</span></li>
+              <li><b data-slot="negative"></b><span><span class="swatch tone--negative"></span>Negative</span></li>
+            </ul>
+            <div class="mix" role="img" data-slot="mix"><span class="tone--positive"></span><span class="tone--neutral"></span><span class="tone--negative"></span></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h3>What they talk about</h3><p class="note">Bar length is the share of positive comments</p></div>
+            <ul class="bars" data-slot="themes"></ul>
+          </div>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <figure class="chart" data-chart="line" data-slot="trend">
+              <figcaption>
+                <h3>Sentiment score by month</h3>
+                <p class="note">0 is all negative, 100 is all positive</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card__head"><h3>In their words</h3></div>
+              <ul class="quotes" data-slot="quotes"></ul>
+            </div>
+            <div class="card iq__action">
+              <h3>Suggested initiative</h3>
+              <p><strong data-slot="action-title"></strong></p>
+              <p data-slot="action-detail"></p>
+              <button class="btn btn--primary" type="button" data-demo="Initiative drafted.">Start this initiative</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Prepared Loyalty IQ answers, three per staff view. All invented for the demo. -->
+    <script type="application/json" id="iq-data">
+      {
+        "admin": [
+          {
+            "q": "What are members saying about missing rewards?",
+            "verdict": "Mostly negative", "score": 34, "basis": "1,180 comments from the last 90 days", "mix": [18, 21, 61],
+            "summary": "Members who expected a reward and did not get it are frustrated, and most blame a transfer that arrived after the offer closed.",
+            "trend": [41, 39, 36, 30, 31, 34],
+            "themes": [["Reward did not arrive", 520, 9], ["Transfer posted late", 310, 14], ["Time to get an answer", 210, 22], ["Fixed after contacting support", 140, 78]],
+            "quotes": [["I moved my account in time and still had to chase the points.", "Negative", "Support chat"], ["Once I called, it was sorted in a day. I should not have had to call.", "Neutral", "Survey comment"]],
+            "action": ["Credit late-posted transfers automatically", "Transfers that arrive up to five days after an offer closes are behind a quarter of these comments. One rule change would remove most of them."]
+          },
+          {
+            "q": "Which complaints are rising fastest this month?",
+            "verdict": "Mixed", "score": 52, "basis": "3,460 comments from the last 30 days", "mix": [38, 27, 35],
+            "summary": "Comments about referral rewards that were never credited doubled this month. Balance delays and duplicate enrollment messages are also up.",
+            "trend": [58, 57, 55, 54, 53, 52],
+            "themes": [["Referral reward not credited", 410, 21], ["Duplicate enrollment message", 260, 17], ["Slow point balance updates", 330, 33], ["Tier status questions", 290, 55]],
+            "quotes": [["My friend opened an account with my link and neither of us got anything.", "Negative", "App review"], ["The balance took four days to update. Fine once it did.", "Neutral", "Survey comment"]],
+            "action": ["Review how referral links are captured", "Most of these comments mention opening the link on a phone and finishing on a computer."]
+          },
+          {
+            "q": "How do members feel after an exception is fixed?",
+            "verdict": "Mostly positive", "score": 74, "basis": "640 comments from the last 90 days", "mix": [66, 19, 15],
+            "summary": "Members are pleased once the points arrive, and a clear explanation matters as much as the points. Long waits pull the score down.",
+            "trend": [61, 63, 66, 70, 72, 74],
+            "themes": [["Got the points in the end", 280, 86], ["Clear explanation", 150, 81], ["How long it took", 140, 42], ["Had to ask twice", 70, 12]],
+            "quotes": [["They explained what went wrong and the points were there the next day.", "Positive", "Survey comment"], ["Good outcome, but it took nine days.", "Neutral", "Support chat"]],
+            "action": ["Tell members when a fix is in progress", "Members who waited more than five days are half as positive. A status message on day two would reach most of them."]
+          }
+        ],
+        "marketing": [
+          {
+            "q": "How do members feel about the Consolidation bonus?",
+            "verdict": "Mostly positive", "score": 72, "basis": "2,140 comments from the last 90 days", "mix": [64, 22, 14],
+            "summary": "Members like the size of the reward and find it easy to start. The transfer deadline is the one sore point.",
+            "trend": [60, 63, 66, 69, 71, 72],
+            "themes": [["Size of the reward", 610, 88], ["Easy to start", 480, 79], ["Which accounts count", 320, 44], ["Transfer deadline", 540, 31]],
+            "quotes": [["15,000 points made it worth finally moving my old account.", "Positive", "Survey comment"], ["The other firm took three weeks. I nearly missed the deadline.", "Negative", "App review"]],
+            "action": ["Lengthen the transfer window", "The deadline is the only topic that is mostly negative, and members blame the sending firm for the delay."]
+          },
+          {
+            "q": "What do members want from the Learning streak?",
+            "verdict": "Mixed", "score": 58, "basis": "860 comments from the last 90 days", "mix": [47, 30, 23],
+            "summary": "Members rate the event topics highly. What they ask for is more choice of times, and a way to keep a streak after missing one live event.",
+            "trend": [52, 54, 55, 57, 58, 58],
+            "themes": [["Event topics", 290, 74], ["Points for each event", 140, 62], ["Keeping the streak", 190, 41], ["Event times", 240, 36]],
+            "quotes": [["The retirement income session was the best hour I spent all month.", "Positive", "Survey comment"], ["Every event is at noon Eastern. I lose my streak because I am at work.", "Negative", "App review"]],
+            "action": ["Let recorded events count toward the streak", "Event times draw the most negative comments, and members in western time zones raise them twice as often."]
+          },
+          {
+            "q": "Which offer gets the warmest response?",
+            "verdict": "Positive", "score": 81, "basis": "5,900 comments about four offers, from the last 90 days", "mix": [74, 16, 10],
+            "summary": "The Automatic investing starter is the best liked offer, ahead of the Advisor check-in challenge. Refer a friend splits opinion.",
+            "trend": [70, 72, 75, 77, 80, 81],
+            "themes": [["Automatic investing starter", 2300, 86], ["Advisor check-in challenge", 1100, 78], ["Consolidation bonus", 2140, 64], ["Refer a friend", 360, 49]],
+            "quotes": [["Set it up in two minutes and the points showed up the same week.", "Positive", "App review"], ["I referred two people and still do not know if it worked.", "Negative", "Survey comment"]],
+            "action": ["Make the Automatic investing starter the welcome offer", "It is the most finished offer as well as the best liked."]
+          }
+        ],
+        "executive": [
+          {
+            "q": "What is overall sentiment toward the loyalty program?",
+            "verdict": "Mostly positive", "score": 68, "basis": "18,400 comments from the last 90 days", "mix": [59, 24, 17],
+            "summary": "Members feel the rewards are worth having and the score has risen every month since July. Tracking problems are the main thing holding it back.",
+            "trend": [61, 62, 64, 65, 67, 68],
+            "themes": [["Rewards feel worth it", 5200, 82], ["The app experience", 2800, 71], ["Tiers and status", 3900, 66], ["Tracking and missing rewards", 3100, 27]],
+            "quotes": [["First time a rewards program from a financial firm felt built for me.", "Positive", "Survey comment"], ["Great when it works. I have had to chase points twice.", "Negative", "App review"]],
+            "action": ["Put reward tracking first next quarter", "It is the one large topic that is mostly negative."]
+          },
+          {
+            "q": "Why are some Premier members disengaging?",
+            "verdict": "Mixed", "score": 49, "basis": "1,320 comments from Premier members with no activity in 90 days", "mix": [33, 29, 38],
+            "summary": "These members reached Premier and then ran out of things to aim for. Signature feels too far away, and few new offers apply to them.",
+            "trend": [57, 55, 53, 51, 50, 49],
+            "themes": [["Value of current rewards", 250, 63], ["Advisor contact", 300, 58], ["Nothing new to earn", 360, 31], ["Signature feels out of reach", 410, 24]],
+            "quotes": [["I hit Premier in the spring and there has been nothing to aim for since.", "Negative", "Survey comment"], ["My advisor mentioned the points. The app never did.", "Neutral", "Advisor note"]],
+            "action": ["Add a milestone between Premier and Signature", "Members between 30,000 and 45,000 points are the least positive group. A milestone at 45,000 gives them a nearer goal."]
+          },
+          {
+            "q": "What would most improve sentiment next quarter?",
+            "verdict": "Four changes stand out", "score": 68, "basis": "18,400 comments from the last 90 days", "mix": [59, 24, 17],
+            "summary": "Four fixes account for most of the negative comments. The tracking fix touches the most members by a wide margin.",
+            "trend": [61, 62, 64, 65, 67, 68],
+            "themes": [["Recorded learning events", 860, 41], ["Longer offer deadlines", 1900, 34], ["Referral confirmation message", 720, 30], ["Late-posted transfers", 3100, 27]],
+            "quotes": [["Tell me when my points are on the way and I would stop worrying.", "Neutral", "Survey comment"], ["Deadlines assume the other firm moves fast. They do not.", "Negative", "App review"]],
+            "action": ["Fund the tracking fix before new offers", "The other three changes are smaller and could follow in the same quarter."]
+          }
+        ]
+      }
+    </script>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

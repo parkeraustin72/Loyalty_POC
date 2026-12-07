@@ -2,13 +2,14 @@
 /*
  * Fidelity Loyalty 2.0 demo: behaviour.
  *
- * The page content is static HTML. This file only does six things:
+ * The page content is static HTML. This file only does seven things:
  *   1. Switches between role views and their pages, driven by the URL hash (so every view has a link).
  *   2. Draws the line and bar charts from the JSON embedded next to each chart.
  *   3. Shows a "demo only" message when an action button is pressed. Nothing is saved anywhere.
  *   4. Validates the demo forms inline.
  *   5. Counts the headline figures up when a view opens, and draws the points dial.
  *   6. Runs the daily spin on the customer page.
+ *   7. Answers Loyalty IQ questions from the prepared answers embedded in the page. No model is called.
  *
  * All motion is skipped when the visitor has asked their system for reduced motion.
  */
@@ -53,6 +54,8 @@ function showView(moveFocus) {
   for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (document.querySelectorAll('.nav a'))) {
     if (link.getAttribute('href') === `#/${id}`) {
       link.setAttribute('aria-current', 'page');
+      // On a phone the pages are one row that scrolls sideways, so bring the current one into sight.
+      link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else {
       link.removeAttribute('aria-current');
     }
@@ -270,42 +273,60 @@ function drawBarChart(figure, cfg, width) {
 }
 
 /**
- * Draw every chart from its embedded JSON, and draw it again whenever its container changes width
- * (the window is resized, or its view is shown for the first time).
+ * Every chart on the page, with the width it was last drawn at.
+ * @type {Map<Element, { cfg: ChartConfig, width: number }>}
  */
-function drawCharts() {
-  /** @type {Map<Element, { cfg: ChartConfig, width: number }>} */
-  const charts = new Map();
+const charts = new Map();
 
-  const observer = new ResizeObserver((entries) => {
-    for (const entry of entries) {
-      const figure = /** @type {HTMLElement} */ (entry.target);
-      const chart = charts.get(figure);
-      const width = Math.round(entry.contentRect.width);
-      // A hidden view has no width. Skip it until it is shown.
-      if (!chart || width === 0 || width === chart.width) {
-        continue;
-      }
-      chart.width = width;
-      const previous = figure.querySelector('svg');
-      if (previous) {
-        previous.remove();
-      }
-      if (figure.dataset.chart === 'bar') {
-        drawBarChart(figure, chart.cfg, width);
-      } else {
-        drawLineChart(figure, chart.cfg, width);
-      }
-    }
-  });
-
-  for (const figure of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-chart]'))) {
-    const source = figure.querySelector('script[type="application/json"]');
-    if (!source) {
+/** Draws a chart again whenever its container changes width (the window is resized, or its view is first shown). */
+const chartObserver = new ResizeObserver((entries) => {
+  for (const entry of entries) {
+    const figure = /** @type {HTMLElement} */ (entry.target);
+    const chart = charts.get(figure);
+    const width = Math.round(entry.contentRect.width);
+    // A hidden view has no width. Skip it until it is shown.
+    if (!chart || width === 0 || width === chart.width) {
       continue;
     }
-    charts.set(figure, { cfg: JSON.parse(source.textContent || '{}'), width: 0 });
-    observer.observe(figure);
+    chart.width = width;
+    const previous = figure.querySelector('svg');
+    if (previous) {
+      previous.remove();
+    }
+    if (figure.dataset.chart === 'bar') {
+      drawBarChart(figure, chart.cfg, width);
+    } else {
+      drawLineChart(figure, chart.cfg, width);
+    }
+  }
+});
+
+/**
+ * Draw a chart in a figure, and keep it drawn at the figure's width.
+ * @param {HTMLElement} figure
+ * @param {ChartConfig} cfg
+ */
+function registerChart(figure, cfg) {
+  charts.set(figure, { cfg, width: 0 });
+  chartObserver.observe(figure);
+}
+
+/**
+ * Stop tracking a chart that is about to be removed from the page.
+ * @param {Element} figure
+ */
+function forgetChart(figure) {
+  charts.delete(figure);
+  chartObserver.unobserve(figure);
+}
+
+/** Draw every chart that is in the page from the start, from the JSON embedded in it. */
+function drawCharts() {
+  for (const figure of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-chart]'))) {
+    const source = figure.querySelector('script[type="application/json"]');
+    if (source) {
+      registerChart(figure, JSON.parse(source.textContent || '{}'));
+    }
   }
 }
 
@@ -372,25 +393,31 @@ for (const form of /** @type {NodeListOf<HTMLFormElement>} */ (document.querySel
 /* ---------- 5. Headline figures and the points dial ---------- */
 
 /**
- * Prepare every figure marked data-count. The real value stays in the page for screen readers,
+ * Prepare one figure marked data-count. The real value stays in the page for screen readers,
  * and a second copy, hidden from them, is the one that counts up.
+ * @param {HTMLElement} figure
  */
+function prepareCount(figure) {
+  const text = (figure.textContent || '').trim();
+  const spoken = document.createElement('span');
+  spoken.className = 'sr-only';
+  spoken.textContent = text;
+  const shown = document.createElement('span');
+  shown.setAttribute('aria-hidden', 'true');
+  shown.textContent = text;
+  figure.replaceChildren(spoken, shown);
+  figure.dataset.count = text;
+}
+
+/** Prepare every figure that is in the page from the start. */
 function setUpCounts() {
   for (const figure of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-count]'))) {
-    const text = (figure.textContent || '').trim();
-    const spoken = document.createElement('span');
-    spoken.className = 'visually-hidden';
-    spoken.textContent = text;
-    const shown = document.createElement('span');
-    shown.setAttribute('aria-hidden', 'true');
-    shown.textContent = text;
-    figure.replaceChildren(spoken, shown);
-    figure.dataset.count = text;
+    prepareCount(figure);
   }
 }
 
 /**
- * Count the figures in one view up from zero to their value.
+ * Count the figures in one view, or one part of a view, up from zero to their value.
  * Works for values such as "58%", "1.24M", "$3.1B" and "48,250".
  * @param {HTMLElement} view
  */
@@ -432,22 +459,28 @@ function runCounts(view) {
 }
 
 /**
- * Draw each points dial: a ring of segments, lit in proportion to data-value out of data-max.
- * The segments light one after another when the view opens (the timing is in the stylesheet).
+ * Draw one dial: a ring of segments, lit in proportion to data-value out of data-max.
+ * The segments light one after another when the dial appears (the timing is in the stylesheet).
+ * @param {HTMLElement} dial
  */
-function drawDials() {
+function drawDial(dial) {
   const segments = 40;
-  for (const dial of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-dial]'))) {
-    const lit = Math.round((segments * Number(dial.dataset.value)) / Number(dial.dataset.max));
-    const root = svg('svg', { viewBox: '0 0 200 200', role: 'img', 'aria-label': dial.dataset.label || '' });
-    for (let index = 0; index < segments; index += 1) {
-      const shape = { x: 96, y: 4, width: 8, height: 24, rx: 4, transform: `rotate(${(index * 360) / segments} 100 100)` };
-      root.append(svg('rect', { ...shape, class: 'ring__seg' }));
-      if (index < lit) {
-        root.append(svg('rect', { ...shape, class: 'ring__seg ring__seg--on', style: `animation-delay:${200 + index * 25}ms` }));
-      }
+  const lit = Math.round((segments * Number(dial.dataset.value)) / Number(dial.dataset.max));
+  const root = svg('svg', { viewBox: '0 0 200 200', role: 'img', 'aria-label': dial.dataset.label || '' });
+  for (let index = 0; index < segments; index += 1) {
+    const shape = { x: 96, y: 4, width: 8, height: 24, rx: 4, transform: `rotate(${(index * 360) / segments} 100 100)` };
+    root.append(svg('rect', { ...shape, class: 'ring__seg' }));
+    if (index < lit) {
+      root.append(svg('rect', { ...shape, class: 'ring__seg ring__seg--on', style: `animation-delay:${200 + index * 25}ms` }));
     }
-    dial.prepend(root);
+  }
+  dial.prepend(root);
+}
+
+/** Draw every dial that is in the page from the start. */
+function drawDials() {
+  for (const dial of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-dial]'))) {
+    drawDial(dial);
   }
 }
 
@@ -573,11 +606,242 @@ function setUpSpin() {
   });
 }
 
+/* ---------- 7. Loyalty IQ ---------- */
+
+/**
+ * One prepared answer. All of it is invented for the demo.
+ * @typedef {Object} IqAnswer
+ * @property {string} q        The question, as written on its button.
+ * @property {string} verdict  A few words that sum up the tone.
+ * @property {number} score    Sentiment score, from 0 (all negative) to 100 (all positive).
+ * @property {string} basis    What the answer is based on.
+ * @property {number[]} mix    Percent of comments that are positive, neutral and negative.
+ * @property {string} summary  The answer in a sentence or two.
+ * @property {number[]} trend  The score in each of the last six months, oldest first.
+ * @property {[string, number, number][]} themes  Topic, number of comments, percent of them positive.
+ * @property {[string, string, string][]} quotes  Comment, its tone, where it came from.
+ * @property {[string, string]} action  Suggested initiative, then the reason for it.
+ */
+
+/** The six months the score is charted over. */
+const IQ_MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Chip style for each tone. The chip always carries the word as well as the colour. */
+const TONE_CHIPS = /** @type {Record<string, string>} */ ({
+  Positive: 'chip--good',
+  Neutral: 'chip--wait',
+  Negative: 'chip--urgent',
+});
+
+/** Words too common in the prepared questions to tell one from another. */
+const IQ_COMMON_WORDS = new Set(['what', 'which', 'about', 'does', 'feel', 'from', 'some', 'most', 'would', 'member', 'saying', 'loyalty', 'this', 'that', 'their', 'they', 'with']);
+
+/**
+ * The words in a question that say what it is about.
+ * @param {string} text
+ * @returns {Set<string>}
+ */
+function keyWords(text) {
+  const words = text
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .map((word) => word.replace(/s$/, '')) // "rewards" and "reward" count as the same word.
+    .filter((word) => word.length >= 4 && !IQ_COMMON_WORDS.has(word));
+  return new Set(words);
+}
+
+/**
+ * Find the prepared answer closest to a typed question, by the key words it shares with the answer's question and topics.
+ * This is plain word matching. No model is involved.
+ * @param {string} typed
+ * @param {IqAnswer[]} answers
+ * @returns {IqAnswer | undefined} Undefined when nothing is close enough.
+ */
+function closestAnswer(typed, answers) {
+  const asked = keyWords(typed);
+  let best;
+  let bestShared = 0;
+  for (const answer of answers) {
+    // An answer is about its question and the topics it reports on.
+    const about = keyWords([answer.q, ...answer.themes.map((theme) => theme[0])].join(' '));
+    const shared = Array.from(about).filter((word) => asked.has(word)).length;
+    if (shared > bestShared) {
+      best = answer;
+      bestShared = shared;
+    }
+  }
+  // Two shared words is a match. One is enough only when the question was a word or two long.
+  return bestShared >= 2 || (bestShared === 1 && asked.size <= 2) ? best : undefined;
+}
+
+/**
+ * Build the visual answer from the template in the page.
+ * @param {IqAnswer} answer
+ * @returns {HTMLElement}
+ */
+function buildIqAnswer(answer) {
+  const template = /** @type {HTMLTemplateElement} */ (document.getElementById('iq-answer'));
+  const result = /** @type {HTMLElement} */ (/** @type {Element} */ (template.content.firstElementChild).cloneNode(true));
+  /** @param {string} name */
+  const slot = (name) => /** @type {HTMLElement} */ (result.querySelector(`[data-slot="${name}"]`));
+  const [positive, neutral, negative] = answer.mix;
+
+  slot('verdict').textContent = answer.verdict;
+  slot('question').textContent = answer.q;
+  slot('summary').textContent = answer.summary;
+  slot('basis').textContent = `Based on ${answer.basis}.`;
+
+  // The score, as a dial and as a number that counts up.
+  const dial = slot('dial');
+  dial.dataset.value = String(answer.score);
+  dial.dataset.max = '100';
+  dial.dataset.label = `Sentiment score dial: ${answer.score} of 100 lit`;
+  drawDial(dial);
+  const score = slot('score');
+  score.textContent = String(answer.score);
+  prepareCount(score);
+
+  // How the comments split.
+  const mix = slot('mix');
+  mix.setAttribute('aria-label', `${positive}% positive, ${neutral}% neutral, ${negative}% negative`);
+  answer.mix.forEach((share, index) => {
+    /** @type {HTMLElement} */ (mix.children[index]).style.setProperty('--v', String(share));
+  });
+  ['positive', 'neutral', 'negative'].forEach((tone, index) => {
+    slot(tone).textContent = `${answer.mix[index]}%`;
+    prepareCount(slot(tone));
+  });
+
+  // The score over time. The chart is drawn once the answer is in the page and has a width.
+  registerChart(slot('trend'), {
+    label: `Sentiment score by month, July to December: ${answer.trend.join(', ')}`,
+    labels: IQ_MONTHS,
+    series: [{ name: 'Score', values: answer.trend, color: 'green' }],
+    min: 0,
+    max: 100,
+    step: 25,
+  });
+
+  // Topics, each with a bar for the share of its comments that are positive.
+  const number = new Intl.NumberFormat('en-US');
+  for (const [topic, comments, share] of answer.themes) {
+    const row = document.createElement('li');
+    row.className = 'bars__row';
+    const name = document.createElement('span');
+    name.textContent = topic;
+    const figure = document.createElement('span');
+    figure.className = 'num';
+    figure.textContent = `${share}% positive of ${number.format(comments)}`;
+    const bar = document.createElement('div');
+    // A topic that is mostly negative is drawn in Sunrise. The percentage beside it says the same.
+    bar.className = share < 50 ? 'bar bar--sunrise' : 'bar';
+    const fill = document.createElement('span');
+    fill.style.setProperty('--v', String(share));
+    bar.append(fill);
+    row.append(name, figure, bar);
+    slot('themes').append(row);
+  }
+
+  for (const [comment, tone, source] of answer.quotes) {
+    const item = document.createElement('li');
+    const quote = document.createElement('blockquote');
+    quote.textContent = `“${comment}”`;
+    const meta = document.createElement('p');
+    const chip = document.createElement('span');
+    chip.className = `chip ${TONE_CHIPS[tone] || 'chip--plain'}`;
+    chip.textContent = tone;
+    meta.append(chip, source);
+    item.append(quote, meta);
+    slot('quotes').append(item);
+  }
+
+  slot('action-title').textContent = answer.action[0];
+  slot('action-detail').textContent = answer.action[1];
+  return result;
+}
+
+/** Wire up each Loyalty IQ page: the suggested questions, the question box and the answer area. */
+function setUpIq() {
+  const source = document.getElementById('iq-data');
+  if (!source) {
+    return;
+  }
+  /** @type {Record<string, IqAnswer[]>} */
+  const prepared = JSON.parse(source.textContent || '{}');
+
+  for (const page of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-iq]'))) {
+    const answers = prepared[page.dataset.iq || ''] || [];
+    const form = /** @type {HTMLFormElement} */ (page.querySelector('form'));
+    const input = /** @type {HTMLInputElement} */ (page.querySelector('input'));
+    const status = /** @type {HTMLElement} */ (page.querySelector('.iq__status'));
+    const chips = /** @type {HTMLElement} */ (page.querySelector('.iq__chips'));
+    const host = /** @type {HTMLElement} */ (page.querySelector('.iq__answer'));
+    /** @type {number | undefined} */
+    let pending;
+
+    /**
+     * Show one prepared answer, after a short pause that stands in for the reading a real model would do.
+     * @param {IqAnswer} answer
+     */
+    const ask = (answer) => {
+      input.value = answer.q;
+      status.textContent = 'Reading customer comments…';
+      window.clearTimeout(pending);
+      pending = window.setTimeout(
+        () => {
+          for (const old of host.querySelectorAll('.chart')) {
+            forgetChart(old);
+          }
+          const result = buildIqAnswer(answer);
+          host.replaceChildren(result);
+          runCounts(result);
+          for (const button of chips.querySelectorAll('button')) {
+            button.setAttribute('aria-pressed', String(button.textContent === answer.q));
+          }
+          status.textContent = '';
+          // Focus moves to the answer so that keyboard and screen reader users land on it.
+          /** @type {HTMLElement} */ (result.querySelector('h2')).focus();
+        },
+        reducedMotion.matches ? 0 : 700,
+      );
+    };
+
+    for (const answer of answers) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn--secondary';
+      button.textContent = answer.q;
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => ask(answer));
+      item.append(button);
+      chips.append(item);
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const typed = input.value.trim();
+      if (typed === '') {
+        status.textContent = 'Type a question, or pick one below.';
+        input.focus();
+        return;
+      }
+      const answer = closestAnswer(typed, answers);
+      if (answer) {
+        ask(answer);
+      } else {
+        status.textContent = 'This demo has prepared answers only. Pick one of the questions below to see how Loyalty IQ responds.';
+      }
+    });
+  }
+}
+
 /* ---------- Start ---------- */
 
 setUpCounts();
 drawDials();
 setUpSpin();
 drawCharts();
+setUpIq();
 showView(false);
 window.addEventListener('hashchange', () => showView(true));

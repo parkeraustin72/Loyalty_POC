@@ -38,7 +38,7 @@
   --r-lg: 14px;
   --r-md: 10px;
   --r-sm: 6px;
-  --sidebar: 256px;
+  --sidebar: 268px;
 }
 
 /* ---------- Base ---------- */
@@ -150,40 +150,47 @@ h1:focus {
   min-height: 100dvh;
 }
 
+/* The sidebar is a white panel that floats on the page, with a margin all round. */
 .side {
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: 12px;
+  height: calc(100dvh - 24px);
+  margin: 12px 0 12px 12px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 24px 16px;
-  background: var(--evergreen);
-  color: var(--white);
+  gap: 24px;
+  padding: 20px 12px 12px;
+  border-radius: var(--r-xl);
+  background: var(--white);
 }
 
 .brand {
-  padding: 0 12px;
-  line-height: 1.15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 12px 0;
 }
 
 .brand__name {
-  display: block;
+  color: var(--green);
   font: 700 1.5rem/1.1 var(--font-display);
   letter-spacing: -0.01em;
 }
 
 .brand__product {
-  display: block;
-  margin-top: 2px;
-  color: var(--lime);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--evergreen);
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .nav__list {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav a {
@@ -193,19 +200,40 @@ h1:focus {
   min-height: 44px;
   padding: 8px 12px;
   border-radius: var(--r-md);
-  color: var(--white);
+  color: var(--black);
   font-weight: 500;
   text-decoration: none;
+  transition: background-color 120ms ease-out;
+}
+
+.nav a .icon {
+  color: var(--evergreen);
 }
 
 .nav a:hover {
-  background: var(--green);
+  background: var(--sand);
 }
 
+/* The current page is the one solid block in the panel. */
 .nav a[aria-current="page"] {
-  background: var(--white);
-  color: var(--evergreen);
+  background: var(--evergreen);
+  color: var(--white);
   font-weight: 600;
+}
+
+.nav a[aria-current="page"] .icon {
+  color: var(--lime);
+}
+
+/* Loyalty IQ sits apart from the pages above it, because it works across all of them. */
+.nav__ask {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--sand);
+}
+
+.nav__ask .chip {
+  margin-left: auto;
 }
 
 .icon {
@@ -219,20 +247,27 @@ h1:focus {
   stroke-linejoin: round;
 }
 
+/* Who the demo is signed in as: initials, name and job title. */
 .side__foot {
   margin-top: auto;
-  padding: 16px 12px 0;
-  border-top: 1px solid var(--green);
+  padding: 12px;
+  border-radius: var(--r-lg);
+  background: var(--sand);
+  color: var(--charcoal);
   font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.side__foot p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .side__foot strong {
   display: block;
+  color: var(--black);
   font-size: 0.9375rem;
-}
-
-.side__foot span {
-  color: var(--mist);
 }
 
 .shell {
@@ -1256,16 +1291,6 @@ h1:focus {
 
 /* ---------- Bolder building blocks ---------- */
 
-/* Text for screen readers only. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* Executive stage: one oversized figure beside the chart that explains it. */
 .stage {
   display: grid;
@@ -1692,6 +1717,185 @@ h1:focus {
   animation: confetti 1.5s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
+/* ---------- Loyalty IQ: ask a question, see customer sentiment ---------- */
+.iq {
+  display: grid;
+  gap: 24px;
+}
+
+.iq__ask label {
+  display: block;
+  margin: 0 0 6px 22px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* The question box: icon, text field and button inside one pill. */
+.iq__box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 20px;
+  border: 2px solid var(--evergreen);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--evergreen);
+}
+
+.iq__box input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.iq__box ::placeholder {
+  color: var(--charcoal);
+  opacity: 1;
+}
+
+/* While the text field has keyboard focus, the focus ring is drawn round the whole pill instead. */
+@supports selector(:has(a)) {
+  .iq__box:has(input:focus-visible) {
+    outline: 3px solid var(--black);
+    outline-offset: 2px;
+  }
+
+  .iq__box input:focus-visible {
+    outline: none;
+  }
+}
+
+.iq__status {
+  min-height: 1.5em; /* Keeps its line when empty, so the page does not jump when a message appears. */
+  margin: 8px 0 0 22px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.iq__try {
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+}
+
+.iq__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iq__chips .btn {
+  border-radius: 22px; /* A full pill on one line, and still tidy when a long question wraps. */
+  font-weight: 500;
+  text-align: left;
+}
+
+/* The question now on show. */
+.iq__chips .btn[aria-pressed="true"] {
+  background: var(--evergreen);
+  color: var(--white);
+}
+
+.iq__result > * + * {
+  margin-top: 16px;
+}
+
+.iq__result .level__dial {
+  width: 220px;
+}
+
+.iq__result .level h2 {
+  font-size: 1.75rem;
+}
+
+.iq__result .level h2:focus {
+  outline: none; /* Receives focus only from script, to announce the new answer. */
+}
+
+.iq__summary {
+  max-width: 62ch;
+  font-size: 1.125rem;
+}
+
+.iq__basis {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
+/* Tone colours. They always have the word beside them: colour is never the only cue. */
+.tone--positive {
+  background: var(--green);
+}
+
+.tone--neutral {
+  background: var(--gold);
+}
+
+.tone--negative {
+  background: var(--sunrise);
+}
+
+.quotes {
+  display: grid;
+  gap: 18px;
+}
+
+.quotes li {
+  padding-left: 16px;
+  border-left: 4px solid var(--green);
+}
+
+.quotes blockquote {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.quotes p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.iq__action strong {
+  display: block;
+  margin: 6px 0 4px;
+  font: 600 1.25rem/1.25 var(--font-display);
+}
+
+.iq__action .btn {
+  margin-top: 16px;
+}
+
+/* The share of comments in each tone, as three large figures above the bar they describe. */
+.iq__split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+}
+
+.iq__split b {
+  display: block;
+  font: 700 2.5rem/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.iq__split li > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 /* ---------- Motion ----------
    Plays once each time a view is shown. Only transform and opacity are animated.
    Every rule states the finished look and animates "from" a start state, so with
@@ -1836,19 +2040,31 @@ h1:focus {
   .side {
     position: static;
     height: auto;
-    gap: 16px;
-    padding: 16px;
+    margin: 12px 12px 0;
+    gap: 12px;
+    padding: 16px 12px 8px;
   }
 
+  /* The pages become one row that scrolls sideways. The padding leaves room for the focus ring. */
   .nav__list {
     display: flex;
     overflow-x: auto;
     gap: 4px;
-    padding-bottom: 4px;
+    padding: 5px;
   }
 
   .nav a {
     white-space: nowrap;
+  }
+
+  .nav__ask {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .nav__ask .chip {
+    margin-left: 0;
   }
 
   .side__foot {
